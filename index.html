@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE 2027 CS — 80/20 High-Yield PYQ Hub (50-Day 60+ Marks Strategy)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b1120',
+            card: '#111827',
+            cardHover: '#1e293b',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    pre code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(59, 130, 246, 0.15));
+      border-color: rgba(99, 102, 241, 0.6);
+      color: #e0e7ff;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Header / Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 font-mono text-sm font-bold text-white shadow-lg shadow-indigo-500/20">
+            G27
+          </div>
+          <div>
+            <h1 class="text-sm font-extrabold tracking-tight text-white sm:text-base">GATE 2027 CS — 80/20 PYQ Hub</h1>
+            <p class="text-[11px] text-slate-400">IIT Madras Syllabus • 15-Year Pattern • 50-Day 60+ Marks</p>
+          </div>
+        </div>
+
+        <!-- Quick Stats Pill & Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs lg:flex">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span id="save-status" class="text-slate-400">Saved locally</span>
+            <span class="text-slate-700">|</span>
+            <span class="text-slate-400">Solved:</span>
+            <span id="header-solved" class="font-mono font-semibold text-emerald-400">0/55</span>
+            <span class="text-slate-700">|</span>
+            <span class="text-slate-400">Accuracy:</span>
+            <span id="header-accuracy" class="font-mono font-semibold text-indigo-400">0%</span>
+          </div>
+          <button onclick="openSyncModal()" class="flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-600 hover:text-white">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden sm:inline">Sync &amp; Backup</span>
+          </button>
+          <button onclick="openResetModal()" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:border-rose-500/40 hover:text-rose-400">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-1.5 overflow-x-auto pb-3 pt-1 no-scrollbar" aria-label="Main navigation">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn tab-active flex shrink-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 sm:text-sm">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          80/20 Dashboard
+        </button>
+        <button data-tab="blueprint" onclick="switchTab('blueprint')" class="nav-btn flex shrink-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 sm:text-sm">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Topic Blueprint
+        </button>
+        <button data-tab="pyq" onclick="switchTab('pyq')" class="nav-btn flex shrink-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 sm:text-sm">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          PYQ Explorer <span class="rounded-md bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[10px] text-indigo-300">55</span>
+        </button>
+        <button data-tab="roadmap" onclick="switchTab('roadmap')" class="nav-btn flex shrink-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 sm:text-sm">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          50-Day Roadmap
+        </button>
+        <button data-tab="skip" onclick="switchTab('skip')" class="nav-btn flex shrink-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 sm:text-sm">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+          What NOT to Study
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view-section space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-800 bg-card p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Target Score</span>
+            <span class="rounded-lg bg-indigo-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-indigo-400">50 Days</span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-extrabold text-white">60+ <span class="text-base font-medium text-slate-400">/ 100</span></p>
+          <p class="mt-1 text-xs text-slate-400">Safe IIT / Top NIT M.Tech & PSU zone</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-card p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">80/20 Core Coverage</span>
+            <span class="rounded-lg bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">~35% Topics</span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-extrabold text-emerald-400">78–82 <span class="text-base font-medium text-slate-400">Marks</span></p>
+          <p class="mt-1 text-xs text-slate-400">Generated by high-repeat core chapters</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-card p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Zero-Negative Share</span>
+            <span class="rounded-lg bg-amber-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-amber-400">MSQ + NAT + GA</span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-extrabold text-amber-400">~52 <span class="text-base font-medium text-slate-400">Marks</span></p>
+          <p class="mt-1 text-xs text-slate-400">MSQ & NAT have 0 negative marking</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-card p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Your Practice Progress</span>
+            <span id="dash-today-badge" class="rounded-lg bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">0 Today</span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-extrabold text-white"><span id="dash-solved">0</span> <span class="text-base font-medium text-slate-400">/ 55 PYQs</span></p>
+          <div class="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Marks Practiced: <strong id="dash-marks-practiced" class="font-mono text-indigo-300">0</strong></span>
+            <span id="dash-acc-badge" class="font-mono text-blue-400">0% Acc</span>
+          </div>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="dash-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Subject Weightage Chart + 60+ Marks Safe Equation -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Horizontal Bar Chart -->
+        <div class="rounded-2xl border border-slate-800 bg-card p-6 shadow-lg lg:col-span-2">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-white">Subject-Wise Weightage vs. Effort ROI</h2>
+              <p class="text-xs text-slate-400">15-year average marks (2012–2026) mapped to GATE 2027 CS Syllabus. Click any subject to practice PYQs.</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-400">S-Tier ROI</span>
+              <span class="inline-flex items-center gap-1 rounded-md bg-indigo-500/15 px-2 py-0.5 font-semibold text-indigo-400">A-Tier ROI</span>
+            </div>
+          </div>
+          <div id="weightage-chart" class="space-y-3"></div>
+        </div>
+
+        <!-- 60+ Marks Safe Equation -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-card p-6 shadow-lg">
+          <div>
+            <div class="mb-4 flex items-center gap-2">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-sm font-bold">60+</span>
+              <div>
+                <h2 class="text-base font-bold text-white">The 60+ Marks Safe Equation</h2>
+                <p class="text-xs text-slate-400">Zero fluff, ~75% accuracy on 80/20 core</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <div class="flex items-center justify-between font-semibold text-emerald-400">
+                  <span>1. General Aptitude (Daily 30m)</span>
+                  <span class="font-mono">12–13 / 15</span>
+                </div>
+                <p class="mt-1 text-slate-400">Easiest marks in GATE. Ratio, Probability, Verbal Logic, Data Interpretation.</p>
+              </div>
+
+              <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <div class="flex items-center justify-between font-semibold text-indigo-400">
+                  <span>2. S-Tier Core (C/DS, OS, DBMS, TOC, DL, CD)</span>
+                  <span class="font-mono">32–36 / 48</span>
+                </div>
+                <p class="mt-1 text-slate-400">Predictable templates: Pointers, BST/Heap, Scheduling, Paging, SQL/3NF, DFA/Closure, IEEE 754, FIRST/FOLLOW.</p>
+              </div>
+
+              <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <div class="flex items-center justify-between font-semibold text-amber-400">
+                  <span>3. A-Tier Selective (COA, CN, Algo, Maths)</span>
+                  <span class="font-mono">18–22 / 37</span>
+                </div>
+                <p class="mt-1 text-slate-400">Cache & Pipelining, CIDR/Fragmentation/TCP, MST/DFS/Recurrences, Logic/Eigenvalues/Bayes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Projected Score</span>
+              <span class="font-mono text-xl font-extrabold text-emerald-400">62 – 71 Marks</span>
+            </div>
+            <p class="mt-1 text-[11px] text-emerald-200/80">Leaves ~20 marks of low-ROI/hard traps completely untouched while safely beating 60+.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recently Solved Activity Log -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 shadow-lg">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Recently Solved Activity</h2>
+            <p class="text-xs text-slate-400">Your latest solved PYQs with exact completion timestamps (persisted in localStorage).</p>
+          </div>
+          <button onclick="openSolvedCategory()" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white">
+            View All Solved →
+          </button>
+        </div>
+        <div id="recent-activity-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TOPIC BLUEPRINT MATRIX ==================== -->
+    <section id="view-blueprint" class="view-section hidden space-y-6">
+      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-card p-5 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-lg font-bold text-white">Topic-Wise & Chapter-Wise Blueprint Matrix</h2>
+          <p class="text-xs text-slate-400">Filter by subject or priority tier to see repeat frequencies, question types, and 2027 triggers.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="bp-subject-filter" onchange="renderBlueprint()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 focus:border-indigo-500 focus:outline-none">
+            <option value="All">All 11 Subjects</option>
+          </select>
+          <select id="bp-priority-filter" onchange="renderBlueprint()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 focus:border-indigo-500 focus:outline-none">
+            <option value="All">All Priority Tiers</option>
+            <option value="Most Important">Most Important (80/20)</option>
+            <option value="Similar May Come">Similar May Come</option>
+            <option value="Not That Important">Not That Important</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="blueprint-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: PYQ PRACTICE EXPLORER ==================== -->
+    <section id="view-pyq" class="view-section hidden space-y-5">
+      <!-- Dedicated Status Category Tabs -->
+      <div class="flex flex-wrap items-center gap-2" id="status-category-tabs">
+        <button onclick="setStatusTab('All')" data-st="All" class="st-tab rounded-xl border border-indigo-500/60 bg-indigo-500/20 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition">
+          All Questions <span id="cnt-all" class="ml-1 rounded-md bg-slate-900/80 px-1.5 py-0.5 font-mono text-[10px]">55</span>
+        </button>
+        <button onclick="setStatusTab('Unsolved')" data-st="Unsolved" class="st-tab rounded-xl border border-slate-800 bg-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-600">
+          Unsolved <span id="cnt-unsolved" class="ml-1 rounded-md bg-slate-900/80 px-1.5 py-0.5 font-mono text-[10px]">55</span>
+        </button>
+        <button onclick="setStatusTab('Solved')" data-st="Solved" class="st-tab rounded-xl border border-slate-800 bg-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-emerald-500/50">
+          Solved <span id="cnt-solved" class="ml-1 rounded-md bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">0</span>
+        </button>
+        <button onclick="setStatusTab('Bookmarked')" data-st="Bookmarked" class="st-tab rounded-xl border border-slate-800 bg-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-amber-500/50">
+          Bookmarked <span id="cnt-bookmarked" class="ml-1 rounded-md bg-amber-500/20 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">0</span>
+        </button>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-4 shadow-lg sm:p-5">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <!-- Search -->
+          <div class="md:col-span-4">
+            <input id="pyq-search" type="text" oninput="renderPYQs()" placeholder="Search questions, year (2025), topic (IEEE, TCP)..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none sm:text-sm" />
+          </div>
+          <!-- Subject -->
+          <div class="md:col-span-3">
+            <select id="pyq-subject" onchange="onPyqSubjectChange()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none sm:text-sm">
+              <option value="All">All Subjects (11)</option>
+            </select>
+          </div>
+          <!-- Chapter -->
+          <div class="md:col-span-3">
+            <select id="pyq-chapter" onchange="renderPYQs()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none sm:text-sm">
+              <option value="All">All Chapters</option>
+            </select>
+          </div>
+          <!-- Sort -->
+          <div class="md:col-span-2">
+            <select id="pyq-sort" onchange="onSortChange()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none sm:text-sm">
+              <option value="default">Default Order</option>
+              <option value="recent_solved">Recently Solved First</option>
+              <option value="oldest_solved">Oldest Solved First</option>
+              <option value="year_desc">Year (Newest First)</option>
+              <option value="marks_desc">Marks (2M First)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pill Filters -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="priority-pills">
+            <span class="mr-1 text-[11px] font-semibold uppercase text-slate-500">Priority:</span>
+            <button onclick="setPriorityFilter('All')" data-p="All" class="p-pill rounded-lg border border-indigo-500/60 bg-indigo-500/20 px-2.5 py-1 text-xs font-medium text-indigo-200">All</button>
+            <button onclick="setPriorityFilter('Most Important')" data-p="Most Important" class="p-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-emerald-500/50">Most Important</button>
+            <button onclick="setPriorityFilter('Similar May Come')" data-p="Similar May Come" class="p-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-amber-500/50">Similar May Come</button>
+            <button onclick="setPriorityFilter('Not That Important')" data-p="Not That Important" class="p-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-rose-500/50">Not That Important</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="type-pills">
+            <span class="mr-1 text-[11px] font-semibold uppercase text-slate-500">Type:</span>
+            <button onclick="setTypeFilter('All')" data-t="All" class="t-pill rounded-lg border border-indigo-500/60 bg-indigo-500/20 px-2.5 py-1 text-xs font-medium text-indigo-200">All</button>
+            <button onclick="setTypeFilter('MCQ')" data-t="MCQ" class="t-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300">MCQ</button>
+            <button onclick="setTypeFilter('MSQ')" data-t="MSQ" class="t-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300">MSQ</button>
+            <button onclick="setTypeFilter('NAT')" data-t="NAT" class="t-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300">NAT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Count -->
+      <div class="flex items-center justify-between px-1 text-xs text-slate-400">
+        <span id="pyq-count">Showing 55 of 55 verified GATE PYQs</span>
+        <button onclick="clearPyqFilters()" class="font-medium text-indigo-400 hover:text-indigo-300">Clear Filters</button>
+      </div>
+
+      <!-- Question Cards List -->
+      <div id="pyq-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: 50-DAY ROADMAP ==================== -->
+    <section id="view-roadmap" class="view-section hidden space-y-6">
+      <!-- Top Control & Progress -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 shadow-lg">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <h2 class="text-lg font-bold text-white">50-Day Flexible 60+ Marks Roadmap</h2>
+            <p class="text-xs text-slate-400">Data-driven order maximizing marks-per-hour. Built for variable daily schedules.</p>
+          </div>
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-xl border border-slate-700 bg-slate-900 p-1">
+            <button id="mode-full" onclick="setStudyMode('full')" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition">Full-Day Mode (6–8 hrs)</button>
+            <button id="mode-busy" onclick="setStudyMode('busy')" class="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:text-white">Busy-Day Mode (1–2 hrs)</button>
+          </div>
+        </div>
+
+        <!-- Workflow Banner -->
+        <div id="workflow-banner" class="mt-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-4 text-xs text-indigo-200"></div>
+
+        <!-- Progress Bar -->
+        <div class="mt-5">
+          <div class="mb-1.5 flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-300">Roadmap Completion: <span id="roadmap-pct" class="font-mono text-emerald-400">0%</span></span>
+            <span class="font-mono font-semibold text-amber-400">Est. Marks Unlocked: <span id="roadmap-marks">0</span> / 70+</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="roadmap-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phases Container -->
+      <div id="roadmap-phases" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: WHAT NOT TO STUDY ==================== -->
+    <section id="view-skip" class="view-section hidden space-y-6">
+      <div class="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-5">
+        <h2 class="text-lg font-bold text-rose-300">What NOT to Study (50-Day Skip & Low-Chance Guide)</h2>
+        <p class="mt-1 text-xs text-rose-200/80">With 50 days left, what you <strong>skip</strong> is just as important as what you study. Avoid wasting hours on removed legacy topics or low-ROI traps.</p>
+      </div>
+
+      <!-- Section A: Officially Out of Syllabus -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 shadow-lg">
+        <div class="mb-4 flex items-center gap-2.5">
+          <span class="rounded-lg bg-rose-500/20 px-2.5 py-1 font-mono text-xs font-bold text-rose-400">SECTION A</span>
+          <div>
+            <h3 class="text-base font-bold text-white">Officially Out of GATE 2027 Syllabus (Hard Skip)</h3>
+            <p class="text-xs text-slate-400">Ignore these immediately whenever you see them in 2007–2019 PYQ papers.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" id="skip-out-of-syllabus"></div>
+      </div>
+
+      <!-- Section B: In-Syllabus Low-ROI Traps -->
+      <div class="rounded-2xl border border-slate-800 bg-card p-6 shadow-lg">
+        <div class="mb-4 flex items-center gap-2.5">
+          <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 font-mono text-xs font-bold text-amber-400">SECTION B</span>
+          <div>
+            <h3 class="text-base font-bold text-white">In-Syllabus Low-ROI Traps for 50 Days (Skip or 15-Min Formula Only)</h3>
+            <p class="text-xs text-slate-400">Technically in the IIT Madras 2027 syllabus, but high effort with &lt;20% chance of appearing.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" id="skip-low-roi"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-card p-6 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Reset All Saved Progress?</h3>
+      <p class="mt-2 text-xs text-slate-400">This will clear your solved PYQs, timestamps, accuracy stats, bookmarks, and 50-day roadmap checkboxes from this browser.</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700">Cancel</button>
+        <button onclick="confirmReset()" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync & Backup Modal -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-700 bg-card p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-white">Sync &amp; Personal Backup</h3>
+          <p class="text-[11px] text-slate-400">100% static-safe persistence via localStorage, JSON files, or private GitHub Gist.</p>
+        </div>
+        <button onclick="closeSyncModal()" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
+      </div>
+
+      <!-- Local JSON Backup -->
+      <div class="mt-4 space-y-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">1. Local JSON Backup (Zero Setup)</h4>
+        <p class="text-xs text-slate-400">Download your solved timestamps, bookmarks, and roadmap checklist as a JSON file, or restore it on another browser.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportProgress()" class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500">
+            Export Progress (.json)
+          </button>
+          <label class="cursor-pointer rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700">
+            Import Progress (.json)
+            <input id="import-file-input" type="file" accept=".json" onchange="importProgress(event)" class="hidden" />
+          </label>
+        </div>
+        <div class="flex items-center gap-4 pt-1 text-[11px] text-slate-400">
+          <span class="font-semibold text-slate-300">Import Mode:</span>
+          <label class="flex cursor-pointer items-center gap-1.5">
+            <input type="radio" name="import-mode" value="merge" checked class="accent-indigo-500" /> Merge with current
+          </label>
+          <label class="flex cursor-pointer items-center gap-1.5">
+            <input type="radio" name="import-mode" value="overwrite" class="accent-rose-500" /> Overwrite all
+          </label>
+        </div>
+      </div>
+
+      <!-- Optional Private GitHub Gist Cloud Sync -->
+      <div class="mt-4 space-y-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">2. Optional Private GitHub Gist Sync</h4>
+        <p class="text-xs text-slate-400">Sync solved timestamps between laptop &amp; phone on a static site. Create a GitHub Personal Access Token with <code class="rounded bg-slate-800 px-1 text-indigo-300">gist</code> scope and paste below (saved only in your browser).</p>
+        <div class="space-y-2.5">
+          <div>
+            <label class="mb-1 block text-[11px] font-medium text-slate-300">GitHub Personal Access Token (PAT)</label>
+            <input id="gist-token-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full rounded-xl border border-slate-700 bg-obsidian px-3 py-2 font-mono text-xs text-slate-100 placeholder-slate-600 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-medium text-slate-300">Gist ID <span class="text-slate-500">(leave blank on first Push to auto-create)</span></label>
+            <input id="gist-id-input" type="text" placeholder="e.g. a1b2c3d4e5f6..." class="w-full rounded-xl border border-slate-700 bg-obsidian px-3 py-2 font-mono text-xs text-slate-100 placeholder-slate-600 focus:border-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button onclick="pushToGist()" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500">
+            ↑ Push to Cloud
+          </button>
+          <button onclick="pullFromGist()" class="rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-600 hover:text-white">
+            ↓ Pull from Cloud
+          </button>
+        </div>
+        <p id="gist-status-msg" class="text-[11px] text-slate-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-medium text-slate-100 shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA: SUBJECTS, BLUEPRINT, ROADMAP, SKIP GUIDE, & 55 VERIFIED PYQS
+    // =========================================================================
+
+    const SUBJECTS_META = [
+      { name: "General Aptitude", avg: 15, range: "15 (Fixed)", effort: "Very Low", roi: "S-Tier", color: "from-emerald-500 to-teal-400" },
+      { name: "Engineering Mathematics", avg: 14, range: "13–15", effort: "High", roi: "A-Tier", color: "from-indigo-500 to-blue-400" },
+      { name: "Programming & Data Structures", avg: 11, range: "10–12", effort: "Medium", roi: "S-Tier", color: "from-emerald-500 to-teal-400" },
+      { name: "Operating Systems", avg: 9, range: "8–10", effort: "Medium", roi: "S-Tier", color: "from-emerald-500 to-teal-400" },
+      { name: "COA", avg: 9, range: "8–10", effort: "Medium-High", roi: "A-Tier", color: "from-indigo-500 to-blue-400" },
+      { name: "Theory of Computation", avg: 8, range: "7–9", effort: "Low-Medium", roi: "S-Tier", color: "from-emerald-500 to-teal-400" },
+      { name: "Databases", avg: 8, range: "7–9", effort: "Low-Medium", roi: "S-Tier", color: "from-emerald-500 to-teal-400" },
+      { name: "Computer Networks", avg: 8, range: "7–9", effort: "Medium", roi: "A-Tier", color: "from-indigo-500 to-blue-400" },
+      { name: "Algorithms", avg: 8, range: "7–9", effort: "Medium-High", roi: "A-Tier", color: "from-indigo-500 to-blue-400" },
+      { name: "Digital Logic", avg: 5.5, range: "5–6", effort: "Low", roi: "S-Tier", color: "from-emerald-500 to-teal-400" },
+      { name: "Compiler Design", avg: 5, range: "4–6", effort: "Low", roi: "S-Tier", color: "from-emerald-500 to-teal-400" }
+    ];
+
+    const BLUEPRINT_DATA = [
+      {
+        subject: "General Aptitude",
+        chapters: [
+          { name: "Probability", priority: "Most Important", freq: "High (75%+)", marks: "2M MCQ", trigger: "Dice/coin binomial probability & counting" },
+          { name: "Ratios & Percentages", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "1–2M MCQ", trigger: "Weighted ratios, mixtures, % change" },
+          { name: "Verbal Logic", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "1–2M MCQ", trigger: "Contrapositive (P→Q ≡ ¬Q→¬P) & passage inference" },
+          { name: "Profit & Loss", priority: "Similar May Come", freq: "Moderate (50%)", marks: "2M MCQ", trigger: "Same SP with x% profit/loss → (x²/100)% loss" },
+          { name: "Algebra & Logs", priority: "Not That Important", freq: "Low (25%)", marks: "1M MCQ", trigger: "Logarithmic identities & quadratic roots" }
+        ]
+      },
+      {
+        subject: "Engineering Mathematics",
+        chapters: [
+          { name: "Propositional & First-Order Logic", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "1–2M MCQ/MSQ", trigger: "English-to-FOL translation & quantifier negation" },
+          { name: "Sets, Relations & Functions", priority: "Most Important", freq: "Almost Every Set (85%+)", marks: "1–2M MSQ/NAT", trigger: "Equivalence, partial order, lattice, onto/bijective count" },
+          { name: "Linear Algebra", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "1–2M MCQ/NAT", trigger: "Eigenvalues of A^k, trace/det, rank, Ax=b solutions" },
+          { name: "Probability & Bayes", priority: "Most Important", freq: "High (80%+)", marks: "1–2M NAT/MCQ", trigger: "Bayes' theorem, conditional prob, E[X] & Var(X)" },
+          { name: "Graph Theory", priority: "Similar May Come", freq: "High (70%+)", marks: "2M MSQ/NAT", trigger: "Chromatic number, planar Euler (V-E+F=2), spanning trees" },
+          { name: "Groups & Combinatorics", priority: "Not That Important", freq: "Low (25%)", marks: "1–2M NAT", trigger: "Lagrange's theorem, Z_n groups, generating functions" }
+        ]
+      },
+      {
+        subject: "Digital Logic",
+        chapters: [
+          { name: "Number Representation", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "1–2M NAT/MCQ", trigger: "IEEE 754 single-precision hex↔dec & 2's complement overflow" },
+          { name: "Boolean Algebra & K-Map", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "2M MCQ/MSQ", trigger: "4-variable K-Map SOP/POS, essential prime implicants" },
+          { name: "Combinational Circuits", priority: "Similar May Come", freq: "High (70%+)", marks: "2M NAT/MCQ", trigger: "Cascaded MUXes, 2:4/3:8 Decoders, propagation delay" },
+          { name: "Arithmetic Circuits", priority: "Not That Important", freq: "Low (<20%)", marks: "1M NAT", trigger: "Booth's algorithm transitions & carry-lookahead gates" }
+        ]
+      },
+      {
+        subject: "COA",
+        chapters: [
+          { name: "Cache Memory", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "2M NAT/MSQ", trigger: "Tag/Index/Offset bits, AMAT (L1+L2), Write-Back vs Write-Through" },
+          { name: "Instruction Pipelining", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "2M NAT", trigger: "Speedup with hazard stalls, clock-rate change, forwarding" },
+          { name: "Instruction Formats & I/O", priority: "Similar May Come", freq: "High (65%+)", marks: "1–2M MCQ/NAT", trigger: "Bit-budgeting (opcode/reg/imm), DMA cycle-stealing rate" }
+        ]
+      },
+      {
+        subject: "Programming & Data Structures",
+        chapters: [
+          { name: "C Pointers & Arrays", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "1–2M NAT/MCQ", trigger: "Pointer arithmetic, 2D arrays, string/char pointers" },
+          { name: "C Static & Recursion", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "1–2M NAT", trigger: "Static variable persistence across recursive calls" },
+          { name: "Trees & BST", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "1–2M NAT/MCQ", trigger: "Preorder↔Postorder of BST, tree height & leaf properties" },
+          { name: "Binary Heaps", priority: "Most Important", freq: "High (80%+)", marks: "1–2M MCQ/NAT", trigger: "Min/Max heap array indices, leaf range, build-heap O(n)" },
+          { name: "Stacks & Queues", priority: "Similar May Come", freq: "Moderate (60%)", marks: "2M MSQ/NAT", trigger: "Valid stack/queue output permutations & postfix eval" }
+        ]
+      },
+      {
+        subject: "Algorithms",
+        chapters: [
+          { name: "Asymptotics & Recurrences", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "1–2M MCQ/MSQ", trigger: "Master Theorem, growth-rate ordering, loop complexity" },
+          { name: "Graph Algorithms (MST)", priority: "Most Important", freq: "Almost Every Set (85%+)", marks: "2M MSQ/NAT", trigger: "Cut & Cycle properties, counting distinct MSTs, weight updates" },
+          { name: "Graph Traversals (BFS/DFS)", priority: "Most Important", freq: "High (80%+)", marks: "2M MSQ", trigger: "DFS discovery/finish times, back/cross edges, BFS shortest paths" },
+          { name: "Hashing", priority: "Most Important", freq: "High (75%+)", marks: "1–2M NAT/MSQ", trigger: "Chaining longest chain, linear probing, double hashing" },
+          { name: "Dynamic Programming", priority: "Similar May Come", freq: "Moderate (55%)", marks: "2M MSQ/NAT", trigger: "Rod cutting, Matrix Chain, LCS, 0/1 Knapsack" }
+        ]
+      },
+      {
+        subject: "Theory of Computation",
+        chapters: [
+          { name: "Regular Languages", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "1–2M MSQ/MCQ", trigger: "Regular vs CFL identification, RE↔DFA equivalence" },
+          { name: "Closure Properties", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "1–2M MSQ", trigger: "Chomsky hierarchy closure (union, intersection, complement)" },
+          { name: "Undecidability", priority: "Most Important", freq: "Almost Every Set (85%+)", marks: "2M MSQ/MCQ", trigger: "Rice's Theorem, bounded-step TM decidability, CFG emptiness" },
+          { name: "Finite Automata (DFA)", priority: "Most Important", freq: "High (80%+)", marks: "1–2M NAT", trigger: "Minimal DFA state count for substring/modulo languages" },
+          { name: "Context-Free Languages", priority: "Similar May Come", freq: "High (70%+)", marks: "2M MSQ/MCQ", trigger: "PDA stack-matching for 3–4 symbol languages, DCFL vs CFL" }
+        ]
+      },
+      {
+        subject: "Compiler Design",
+        chapters: [
+          { name: "Parsing (LL/FIRST/FOLLOW)", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "2M MSQ/MCQ", trigger: "FIRST/FOLLOW sets, LL(1) table entries, left recursion" },
+          { name: "LR Parsing", priority: "Most Important", freq: "High (80%+)", marks: "2M MCQ/NAT", trigger: "LR(0) GOTO item counts, SLR(1) vs LALR(1) vs CLR(1) conflicts" },
+          { name: "Syntax-Directed Translation", priority: "Most Important", freq: "High (80%+)", marks: "1–2M MCQ/NAT", trigger: "S-attributed vs L-attributed rules, SDD value evaluation" },
+          { name: "Intermediate Code & Optimization", priority: "Similar May Come", freq: "High (70%+)", marks: "2M NAT/MCQ", trigger: "Basic block leaders, DAG nodes, Liveness analysis" },
+          { name: "Runtime Environments", priority: "Not That Important", freq: "Low (25%)", marks: "1M MCQ", trigger: "Activation tree preorder/postorder & static vs stack allocation" }
+        ]
+      },
+      {
+        subject: "Operating Systems",
+        chapters: [
+          { name: "CPU Scheduling", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "2M MCQ/NAT", trigger: "SRTF, SJF, RR, Priority Gantt chart (Avg WT / TAT)" },
+          { name: "Processes & Threads", priority: "Most Important", freq: "Almost Every Set (85%+)", marks: "1–2M NAT/MSQ", trigger: "fork() process count, thread shared vs private state, transitions" },
+          { name: "Virtual Memory & Paging", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "2M NAT/MSQ", trigger: "Multi-level page table bits/size, TLB EMAT, LRU/OPT page faults" },
+          { name: "Synchronization & Semaphores", priority: "Most Important", freq: "High (80%+)", marks: "2M MCQ/MSQ", trigger: "Binary/counting semaphore min/max shared value & deadlock" },
+          { name: "Deadlocks", priority: "Similar May Come", freq: "High (70%+)", marks: "1–2M NAT/MSQ", trigger: "Pigeonhole Σ(Max_i - 1) + 1, Banker's safe state, RAG cycles" }
+        ]
+      },
+      {
+        subject: "Databases",
+        chapters: [
+          { name: "Normalization & Keys", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "1–2M NAT/MSQ", trigger: "Candidate keys, superkey count, 2NF/3NF/BCNF, lossless join" },
+          { name: "SQL & Relational Algebra", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "2M MSQ/NAT", trigger: "EXISTS/NOT EXISTS, GROUP BY, ALL/ANY, Division operator" },
+          { name: "Transactions & Concurrency", priority: "Most Important", freq: "Almost Every Set (90%+)", marks: "2M MSQ/MCQ", trigger: "Conflict serializability precedence graph, 2PL, recoverability" },
+          { name: "Indexing (B / B+ Trees)", priority: "Similar May Come", freq: "High (70%+)", marks: "2M NAT/MCQ", trigger: "B+ tree node order, block accesses, primary vs secondary index" },
+          { name: "ER Model", priority: "Not That Important", freq: "Moderate (40%)", marks: "1M MCQ", trigger: "Weak entity total participation & min tables from ER" }
+        ]
+      },
+      {
+        subject: "Computer Networks",
+        chapters: [
+          { name: "IPv4 & CIDR Routing", priority: "Most Important", freq: "Almost Every Set (95%+)", marks: "2M NAT/MCQ", trigger: "Longest Prefix Match, subnetting, CIDR aggregation" },
+          { name: "IPv4 Fragmentation", priority: "Most Important", freq: "High (80%+)", marks: "2M NAT/MSQ", trigger: "Multi-hop MTU fragmentation, 8-byte alignment, fragment offset" },
+          { name: "Flow Control & Sliding Window", priority: "Most Important", freq: "High (80%+)", marks: "2M MCQ/NAT", trigger: "Efficiency η = W/(1+2a), Stop-and-Wait / GBN / SR window size" },
+          { name: "TCP Congestion Control", priority: "Most Important", freq: "Almost Every Set (85%+)", marks: "2M NAT/MSQ", trigger: "Slow Start / AIMD cwnd rounds, 3-way handshake SYN/ACK" }
+        ]
+      }
+    ];
+
+    // ALL 55 VERIFIED REAL GATE PYQS
+    const PYQ_DATA = [
+      // ==================== GENERAL APTITUDE (5) ====================
+      {
+        id: 1, year: "GATE 2025 CS1 GA Q8", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "General Aptitude", chapter: "Probability",
+        question: "A fair six-faced dice is rolled thrice. What is the probability of rolling '6' exactly once?",
+        options: ["75/216", "1/6", "1/18", "25/216"],
+        answer: "A",
+        solution: "Using Binomial Probability: P(X = 1) = C(3,1) × (1/6)^1 × (5/6)^2 = 3 × (1/6) × (25/36) = 75/216.",
+        insight: "Binomial dice/coin probability appears in ~60% of GA sections."
+      },
+      {
+        id: 2, year: "GATE 2024 CS1 GA Q4", marks: 1, type: "MCQ", priority: "Most Important",
+        subject: "General Aptitude", chapter: "Ratios & Percentages",
+        question: "The number of coins of ₹1, ₹5, and ₹10 denominations are in the ratio 5:3:13. Of the total amount, the percentage of money in ₹5 coins is:",
+        options: ["21%", "14 2/7%", "10%", "30%"],
+        answer: "C",
+        solution: "Total value = 5(1) + 3(5) + 13(10) = 5 + 15 + 130 = 150 units. Share of ₹5 coins = (15 / 150) × 100% = 10%.",
+        insight: "Weighted ratio & percentage problems are guaranteed 1–2M GA scorers."
+      },
+      {
+        id: 3, year: "GATE 2026 CS2 GA Q5", marks: 1, type: "MCQ", priority: "Most Important",
+        subject: "General Aptitude", chapter: "Verbal Logic",
+        question: "\"When it is raining, peacocks dance.\" Based only on this sentence, which one of the following is necessarily true?",
+        options: [
+          "Peacocks dance only when it is raining",
+          "When peacocks dance, it is raining",
+          "When peacocks are not dancing, it is not raining",
+          "When it is not raining, peacocks do not dance"
+        ],
+        answer: "C",
+        solution: "The statement is R → D. Its logically equivalent contrapositive is ¬D → ¬R: \"When peacocks are not dancing, it is not raining.\"",
+        insight: "Logical inference & contrapositive questions repeat almost every year in GA."
+      },
+      {
+        id: 4, year: "GATE 2024 CS2 GA Q7", marks: 2, type: "MCQ", priority: "Similar May Come",
+        subject: "General Aptitude", chapter: "Profit & Loss",
+        question: "A person sold two different items at the same price, making 10% profit on one and 10% loss on the other. In selling these two items, the person made a total of:",
+        options: ["1% profit", "2% profit", "1% loss", "2% loss"],
+        answer: "C",
+        solution: "When two items are sold at the same selling price with x% profit on one and x% loss on the other, there is always an overall loss of (x²/100)% = (10²/100)% = 1% loss.",
+        insight: "Classic percentage/profit-loss shortcut question."
+      },
+      {
+        id: 5, year: "GATE 2024 CS1 GA Q5", marks: 1, type: "MCQ", priority: "Not That Important",
+        subject: "General Aptitude", chapter: "Algebra & Logs",
+        question: "For positive non-zero real variables p and q, if log(p² + q²) = log p + log q + 2 log 3, then the value of (p⁴ + q⁴) / (p²q²) is:",
+        options: ["79", "81", "9", "83"],
+        answer: "A",
+        solution: "log(p² + q²) = log(9pq) ⇒ p² + q² = 9pq ⇒ (p/q) + (q/p) = 9. Squaring both sides: (p²/q²) + (q²/p²) + 2 = 81 ⇒ (p⁴ + q⁴)/(p²q²) = 79.",
+        insight: "Algebraic identity manipulation appears occasionally; don't over-invest time here."
+      },
+
+      // ==================== ENGINEERING MATHEMATICS (6) ====================
+      {
+        id: 6, year: "GATE 2025 CS1 Q48", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Engineering Mathematics", chapter: "Propositional & First-Order Logic",
+        question: "Which of the following predicate logic formulae represent(s) \"Everyone has exactly one mother\", where mother(y,x) means y is the mother of x and noteq(x,y) means x ≠ y?",
+        options: [
+          "∀x∃y∃z(mother(y,x) ∧ ¬mother(z,x))",
+          "∀x∃y[mother(y,x) ∧ ∀z(noteq(z,y) → ¬mother(z,x))]",
+          "∀x∀y[mother(y,x) → ∃z(mother(z,x) ∧ ¬noteq(z,y))]",
+          "∀x∃y[mother(y,x) ∧ ¬∃z(noteq(z,y) ∧ mother(z,x))]"
+        ],
+        answer: ["B", "D"],
+        solution: "Existence requires ∀x∃y mother(y,x). Uniqueness requires no distinct z is also mother of x: ∀z(noteq(z,y) → ¬mother(z,x)), which is logically equivalent to ¬∃z(noteq(z,y) ∧ mother(z,x)). Hence B and D.",
+        insight: "English-to-FOL translation is a staple 1–2M question every year."
+      },
+      {
+        id: 7, year: "GATE 2026 CS2 Q26", marks: 1, type: "MSQ", priority: "Most Important",
+        subject: "Engineering Mathematics", chapter: "Sets, Relations & Functions",
+        question: "Let R be a binary relation on the set {1, 2, ..., 10}, where (x, y) ∈ R if the product of x and y is the square of an integer. Which of the following properties is/are satisfied by R?",
+        options: ["Reflexive", "Symmetric", "Transitive", "Antisymmetric"],
+        answer: ["A", "B", "C"],
+        solution: "Reflexive: x·x = x² (always a square). Symmetric: xy = yx. Transitive: if xy = a² and yz = b², then xz = (ab/y)² which is a rational square, hence an integer square. Not antisymmetric since (1,4) and (4,1) are both in R.",
+        insight: "Equivalence/Partial-order checking is an annual fixture."
+      },
+      {
+        id: 8, year: "GATE 2025 CS1 Q41", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Engineering Mathematics", chapter: "Linear Algebra",
+        question: "Let A be a 2×2 matrix given by A = [[1, 1], [1, -1]]. What are the eigenvalues of the matrix A¹³?",
+        options: ["1, -1", "2√2, -2√2", "4√2, -4√2", "64√2, -64√2"],
+        answer: "D",
+        solution: "Characteristic equation: (1-λ)(-1-λ) - 1 = 0 ⇒ λ² - 2 = 0 ⇒ λ = ±√2. Eigenvalues of A¹³ are (±√2)¹³ = ±(2⁶)√2 = ±64√2.",
+        insight: "Almost identical to GATE 2012 Q11 (A¹⁹)! Powers/trace/determinant of eigenvalues repeat constantly."
+      },
+      {
+        id: 9, year: "GATE 2025 CS1 Q32", marks: 1, type: "NAT", priority: "Most Important",
+        subject: "Engineering Mathematics", chapter: "Probability & Bayes",
+        question: "A box contains 5 coins: 4 regular coins (P(head)=0.5) and 1 fake coin (P(head)=1). You pick a coin at random, toss it twice, and get two heads. What is the probability that the coin you have chosen is the fake coin? (Rounded off to 2 decimal places)",
+        answerRange: [0.49, 0.51], displayAnswer: "0.50 (Range: 0.49 to 0.51)",
+        solution: "By Bayes' Theorem: P(Fake | HH) = [P(Fake)·P(HH|Fake)] / [P(Fake)·P(HH|Fake) + P(Reg)·P(HH|Reg)] = [(1/5)·1] / [(1/5)·1 + (4/5)·(1/4)] = (1/5) / (2/5) = 0.50.",
+        insight: "Bayes' theorem & conditional probability appear in ~80% of papers."
+      },
+      {
+        id: 10, year: "GATE 2024 CS1 Q51", marks: 2, type: "MSQ", priority: "Similar May Come",
+        subject: "Engineering Mathematics", chapter: "Graph Theory",
+        question: "Let G be any graph with n vertices and chromatic number k. Which of the following statements is/are ALWAYS TRUE?",
+        options: [
+          "G contains a complete subgraph with k vertices",
+          "G contains an independent set of size at least n/k",
+          "G contains at least k(k-1)/2 edges",
+          "G contains a vertex of degree at least k"
+        ],
+        answer: ["B", "C"],
+        solution: "By Pigeonhole Principle on k color classes (each an independent set), at least one has size ≥ n/k (B). Between every pair of color classes there must be ≥1 edge, else we could merge them ⇒ ≥ C(k,2) = k(k-1)/2 edges (C). A fails for C₅ (k=3, no K₃); D fails for K_k (max degree k-1).",
+        insight: "Chromatic number, planar graphs, and independent sets are prime MSQ targets."
+      },
+      {
+        id: 11, year: "GATE 2024 CS2 Q63", marks: 2, type: "NAT", priority: "Not That Important",
+        subject: "Engineering Mathematics", chapter: "Groups & Combinatorics",
+        question: "Let Z_n be the group {0, 1, ..., n-1} under addition modulo n. The number of elements in the group Z₂ × Z₃ × Z₄ that are their own inverses is:",
+        answerRange: [4, 4], displayAnswer: "4",
+        solution: "An element (a, b, c) is its own inverse iff 2a ≡ 0 (mod 2) [2 choices: 0,1], 2b ≡ 0 (mod 3) [1 choice: 0], and 2c ≡ 0 (mod 4) [2 choices: 0,2]. Total = 2 × 1 × 2 = 4.",
+        insight: "Group theory is low-weightage (0–1 Q/paper); skip deep proofs in 50 days."
+      },
+
+      // ==================== DIGITAL LOGIC (5) ====================
+      {
+        id: 12, year: "GATE 2026 CS2 Q34", marks: 1, type: "NAT", priority: "Most Important",
+        subject: "Digital Logic", chapter: "Number Representation",
+        question: "The 32-bit IEEE 754 single precision representation of a number is 0xC2710000. The number in decimal representation (rounded off to 2 decimal places) is:",
+        answerRange: [-60.25, -60.25], displayAnswer: "-60.25",
+        solution: "0xC2710000 in binary = 1 | 10000100 | 11100010000... Sign = 1 (-), Biased Exp = 132 ⇒ E = 132 - 127 = 5. Value = -(1.1110001)₂ × 2⁵ = -(111100.01)₂ = -(60 + 0.25) = -60.25.",
+        insight: "IEEE 754 single-precision appeared in 2020, 2021, 2022, 2023, 2024, 2025, AND 2026! Highest-probability topic in Digital Logic."
+      },
+      {
+        id: 13, year: "GATE 2024 CS1 Q13", marks: 1, type: "MCQ", priority: "Most Important",
+        subject: "Digital Logic", chapter: "Number Representation",
+        question: "Consider a system using 5 bits for signed integers in 2's complement format. Two integers are A = 01010 and B = 11010. Which operation results in arithmetic overflow or underflow?",
+        options: ["A + B", "A - B", "B - A", "2 * B"],
+        answer: "B",
+        solution: "5-bit 2's complement range is [-16, +15]. A = +10, B = -6. A + B = +4 (ok), A - B = +16 (overflow!), B - A = -16 (ok), 2*B = -12 (ok).",
+        insight: "2's complement overflow & radix conversion repeat almost every year."
+      },
+      {
+        id: 14, year: "GATE 2025 CS1 Q42", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Digital Logic", chapter: "Boolean Algebra & K-Map",
+        question: "Which one of the following is the CORRECT minimized SOP expression for F(b₃, b₂, b₁, b₀) = Σ(0, 2, 4, 8, 10, 11, 12) (no don't care terms)?",
+        options: ["b₁'b₀' + b₂'b₀' + b₁b₂'b₃", "b₁'b₀' + b₂'b₀'", "b₂'b₀' + b₁b₂b₃", "b₀'b₂' + b₃'"],
+        answer: "A",
+        solution: "In the 4-var K-Map: Quad {0,4,8,12} gives b₁'b₀'; Quad {0,2,8,10} gives b₂'b₀'; remaining minterm 11 pairs with 10 to give b₃b₂'b₁.",
+        insight: "K-Map minimization & prime implicants are guaranteed 2 marks."
+      },
+      {
+        id: 15, year: "GATE 2024 CS1 Q64", marks: 2, type: "NAT", priority: "Similar May Come",
+        subject: "Digital Logic", chapter: "Combinational Circuits",
+        question: "Three 2-to-1 MUXes are connected: M1 (inputs X1=1, X2=1, select A) outputs Q1; M2 (inputs X3=0, X4=0, select B) outputs Q2; M3 takes Q1 at input 0 and Q2 at input 1 with select line C to output Y. How many combinations of (A, B, C) produce Y = 1?",
+        answerRange: [4, 4], displayAnswer: "4",
+        solution: "Since X1=X2=1, Q1 is always 1 regardless of A. Since X3=X4=0, Q2 is always 0 regardless of B. Thus Y = C'·Q1 + C·Q2 = C'. Y=1 whenever C=0, while A, B ∈ {0,1} freely ⇒ 2 × 2 = 4 combinations.",
+        insight: "MUX/Decoder circuit analysis appears in almost every alternate set."
+      },
+      {
+        id: 16, year: "GATE 2025 CS2 Q32", marks: 1, type: "NAT", priority: "Not That Important",
+        subject: "Digital Logic", chapter: "Arithmetic Circuits",
+        question: "Two 16-bit signed 2's complement numbers M = 1100 1101 1110 1101 and Q = 1010 0100 1010 1010 are multiplied using Booth's algorithm. What is the total number of addition and subtraction operations performed?",
+        answerRange: [13, 13], displayAnswer: "13",
+        solution: "Append implicit 0 to the right of Q: 1010 0100 1010 1010 [0]. Count adjacent bit transitions (01 = add, 10 = sub) across the 16 pairs: there are exactly 13 transitions.",
+        insight: "Booth's algorithm rarely appears; just remember the transition-counting trick."
+      },
+
+      // ==================== COA (5) ====================
+      {
+        id: 17, year: "GATE 2025 CS1 Q36", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "COA", chapter: "Cache Memory",
+        question: "A memory system has 1 MB main memory, 16 KB direct-mapped cache, 20-bit byte address, and 16-byte cache blocks. How many bits are required to store all the tag values?",
+        options: ["6 × 2¹⁰", "8 × 2¹⁰", "2¹²", "2¹⁴"],
+        answer: "A",
+        solution: "Number of cache lines = 16 KB / 16 B = 2¹⁰. Block offset = log₂(16) = 4 bits; Index = 10 bits ⇒ Tag = 20 - 14 = 6 bits. Total tag memory = 6 × 2¹⁰ bits.",
+        insight: "Cache tag/index/set mapping appears in ~95% of GATE CS papers!"
+      },
+      {
+        id: 18, year: "GATE 2025 CS2 Q55", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "COA", chapter: "Cache Memory",
+        question: "A two-level cache system has L1 access time = 1 ns (hit rate 90%), L2 hit rate = 80% with miss penalty (L2→L1) = 10 ns, and main memory miss penalty (MM→L2) = 100 ns. Find the average memory access time (in ns).",
+        answerRange: [4.0, 4.0], displayAnswer: "4.0",
+        solution: "AMAT = T_L1 + (1 - h_L1) × [Pen_L2 + (1 - h_L2) × Pen_MM] = 1 + 0.1 × [10 + 0.2 × 100] = 1 + 0.1 × 30 = 4.0 ns.",
+        insight: "Hierarchical AMAT is a guaranteed 2M NAT template."
+      },
+      {
+        id: 19, year: "GATE 2026 CS2 Q57", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "COA", chapter: "Instruction Pipelining",
+        question: "A non-pipelined processor at 1.6 GHz takes an average of 5 clock cycles/instruction. A pipelined version runs at 1.2 GHz (ideal 1 inst/cycle), where 30% of instructions encounter a 2-cycle stall. Find the speedup (rounded to 2 decimal places).",
+        answerRange: [2.30, 2.40], displayAnswer: "2.34 (Range: 2.30 to 2.40)",
+        solution: "T_non_pipe = 5 / 1.6 = 3.125 ns. CPI_pipe = 1 + 0.30 × 2 = 1.6; T_pipe = 1.6 / 1.2 = 1.333 ns. Speedup = 3.125 / 1.333 = 2.34.",
+        insight: "Pipeline speedup with stalls & clock-rate change appeared in 2015, 2020, 2022, 2024, and 2026!"
+      },
+      {
+        id: 20, year: "GATE 2024 CS1 Q53", marks: 2, type: "MSQ", priority: "Similar May Come",
+        subject: "COA", chapter: "Cache Memory",
+        question: "Consider two set-associative caches with LRU replacement: WBC (write-back) and WTC (write-through). Which of the following statements is/are TRUE?",
+        options: [
+          "A read miss in WBC never evicts a dirty block",
+          "A read miss in WTC never triggers a write-back operation of a cache block to main memory",
+          "A write hit in WBC can modify the value of the dirty bit of a cache block",
+          "A write miss in WTC always writes the victim cache block to main memory before loading"
+        ],
+        answer: ["B", "C"],
+        solution: "WTC keeps main memory updated on every write, so it has no dirty blocks and never writes back on eviction (B true, D false). WBC sets dirty bit = 1 on write hit (C true) and may evict a dirty block on a read miss (A false).",
+        insight: "Repeated from GATE 2021 & 2022! Master WB vs WT thoroughly."
+      },
+      {
+        id: 21, year: "GATE 2025 CS1 Q37", marks: 2, type: "MCQ", priority: "Similar May Come",
+        subject: "COA", chapter: "Instruction Formats & I/O",
+        question: "A processor has 64 general-purpose registers and 50 distinct instruction types. Instructions are 32 bits wide. What is the maximum number of bits available for the immediate operand in \"ADD R1, #25\"?",
+        options: ["16", "20", "22", "24"],
+        answer: "B",
+        solution: "Opcode bits = ceil(log₂ 50) = 6 bits. Register R1 bits = log₂(64) = 6 bits. Remaining bits for immediate operand = 32 - 6 - 6 = 20 bits.",
+        insight: "Instruction bit-budgeting & expanding opcodes repeat every 1–2 years."
+      },
+
+      // ==================== PROGRAMMING & DS (5) ====================
+      {
+        id: 22, year: "GATE 2025 CS2 Q62", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Programming & Data Structures", chapter: "C Pointers & Arrays",
+        question: "What is the output of the following C program?",
+        code: `int a;\nint arr[5] = {30, 50, 10};\nint *ptr;\nptr = &arr[0] + 1;\na = *ptr;\n(*ptr)++;\nptr++;\nprintf("%d", a + (*ptr) + arr[1]);`,
+        answerRange: [111, 111], displayAnswer: "111",
+        solution: "ptr points to arr[1] (50) ⇒ a = 50. (*ptr)++ increments arr[1] to 51. ptr++ moves ptr to arr[2] (10). Output: 50 + 10 + 51 = 111.",
+        insight: "Pointer arithmetic + array indexing is guaranteed 2–4 marks every year."
+      },
+      {
+        id: 23, year: "GATE 2023 Q35", marks: 1, type: "NAT", priority: "Most Important",
+        subject: "Programming & Data Structures", chapter: "C Static & Recursion",
+        question: "What integer value is printed by the following ANSI-C program?",
+        code: `int funcp() {\n  static int x = 1;\n  x++;\n  return x;\n}\nint main() {\n  int x, y;\n  x = funcp();\n  y = funcp() + x;\n  printf("%d\\n", (x + y));\n  return 0;\n}`,
+        answerRange: [7, 7], displayAnswer: "7",
+        solution: "Static x persists across calls. 1st call: x becomes 2, returns 2 (main's x = 2). 2nd call: x becomes 3, returns 3 ⇒ y = 3 + 2 = 5. Prints x + y = 2 + 5 = 7.",
+        insight: "Static variable + recursion tracing is an IIT favorite."
+      },
+      {
+        id: 24, year: "GATE 2026 CS1 Q62", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Programming & Data Structures", chapter: "Trees & BST",
+        question: "The preorder traversal of a binary search tree T is: 50, 25, 13, 40, 30, 47, 75, 60, 70, 80, 77. What is the 1-indexed position of element 60 in the postorder traversal of T?",
+        answerRange: [7, 7], displayAnswer: "7",
+        solution: "Root is 50. Left subtree has 5 nodes {25,13,40,30,47} visited first (positions 1–5). Right subtree is rooted at 75; its left child is 60, and 60's right child is 70. Postorder visits 70 (pos 6), then 60 (pos 7).",
+        insight: "BST Preorder↔Postorder reconstruction appears almost every year (2013, 2017, 2020, 2026)."
+      },
+      {
+        id: 25, year: "GATE 2024 CS1 Q43", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Programming & Data Structures", chapter: "Binary Heaps",
+        question: "Consider a binary min-heap containing 105 distinct elements. Let k be the index (in the underlying array) of the maximum element stored in the heap. The number of possible values of k is:",
+        options: ["53", "52", "27", "1"],
+        answer: "A",
+        solution: "In a min-heap, the maximum element can only reside at a leaf node. A complete binary tree of n nodes has ceil(n/2) leaves = ceil(105/2) = 53.",
+        insight: "Heap array-index & leaf-count properties appear in nearly every recent paper."
+      },
+      {
+        id: 26, year: "GATE 2026 CS2 Q50", marks: 2, type: "MSQ", priority: "Similar May Come",
+        subject: "Programming & Data Structures", chapter: "Stacks & Queues",
+        question: "Elements 1, 2, 3, 4, 5 arrive in order; each is assigned to Stack S (xS) or Queue Q (yQ). First S is completely popped, then Q is completely dequeued, producing output 43125. Which assignments are valid?",
+        options: ["1S, 2Q, 3S, 4S, 5Q", "1Q, 2Q, 3S, 4S, 5Q", "1Q, 2Q, 3Q, 4S, 5S", "1S, 2S, 3S, 4Q, 5Q"],
+        answer: ["A", "B"],
+        solution: "Option A: S=[1,3,4] pops 4,3,1; Q=[2,5] dequeues 2,5 ⇒ 43125. Option B: S=[3,4] pops 4,3; Q=[1,2,5] dequeues 1,2,5 ⇒ 43125. Both A and B work.",
+        insight: "Stack/Queue permutation tracing is a recurring 2M question."
+      },
+
+      // ==================== ALGORITHMS (5) ====================
+      {
+        id: 27, year: "GATE 2026 CS1 Q17", marks: 1, type: "MCQ", priority: "Most Important",
+        subject: "Algorithms", chapter: "Asymptotics & Recurrences",
+        question: "For all n > 1: T₁(n) = 4T₁(n/2) + T₂(n), and T₂(n) = 5T₂(n/4) + Θ(log₂ n), with T₁(1) = T₂(1) = 1. Which one of the following is correct?",
+        options: ["T₁(n) = Θ(n²)", "T₁(n) = Θ(n² log₂ n)", "T₁(n) = Θ(n^(log₄ 5))", "T₁(n) = Θ(n^(log₄ 5) log₂ n)"],
+        answer: "A",
+        solution: "By Master Theorem, T₂(n) = Θ(n^(log₄ 5)) ≈ Θ(n^1.16). For T₁(n), n^(log₂ 4) = n² polynomially dominates T₂(n), so Case 1 gives T₁(n) = Θ(n²).",
+        insight: "Master Theorem & asymptotic ordering appear in 95%+ of papers."
+      },
+      {
+        id: 28, year: "GATE 2026 CS1 Q49", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Algorithms", chapter: "Graph Algorithms (MST)",
+        question: "Let G(V, E) be a simple, undirected, edge-weighted graph with unique edge weights. Which statements about the minimum spanning trees (MST) of G is/are TRUE?",
+        options: [
+          "In every cycle C of G, the edge with the largest weight in C is not in any MST",
+          "In every cycle C of G, the edge with the smallest weight in C is in every MST",
+          "For every vertex v ∈ V, the edge with the largest weight incident on v is not in any MST",
+          "For every vertex v ∈ V, the edge with the smallest weight incident on v is in every MST"
+        ],
+        answer: ["A", "D"],
+        solution: "A is the Cycle Property (true). D is the Cut Property applied to the cut ({v}, V-{v}) (true). B is false (the lightest edge in one cycle can be the heaviest in another). C is false if v has degree 1.",
+        insight: "MST Cut/Cycle properties & counting MSTs repeat relentlessly (2021, 2022, 2024, 2025, 2026)."
+      },
+      {
+        id: 29, year: "GATE 2026 CS1 Q50", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Algorithms", chapter: "Graph Traversals (BFS/DFS)",
+        question: "Standard DFS runs on a Directed Acyclic Graph (DAG) G(V, E), recording discovery time d[v] and finishing time f[v]. For an edge (u, v) ∈ E, which of the following will NEVER be correct?",
+        options: [
+          "d[u] < d[v] < f[v] < f[u]",
+          "d[v] < d[u] < f[u] < f[v]",
+          "d[v] < f[v] < d[u] < f[u]",
+          "d[u] < d[v] < f[u] < f[v]"
+        ],
+        answer: ["B", "D"],
+        solution: "(B) represents a back edge (u→v where v is an ancestor of u), which implies a cycle—impossible in a DAG. (D) violates the DFS Parenthesis Theorem (intervals can never partially overlap).",
+        insight: "DFS edge classification & BFS shortest-path tree properties are top MSQ material."
+      },
+      {
+        id: 30, year: "GATE 2026 CS2 Q30", marks: 1, type: "NAT", priority: "Most Important",
+        subject: "Algorithms", chapter: "Hashing",
+        question: "The keys 5, 28, 19, 15, 26, 33, 12, 17, 10 are inserted into a hash table using h(k) = k mod 9 with chaining. After all keys are inserted, what is the length of the longest chain?",
+        answerRange: [3, 3], displayAnswer: "3",
+        solution: "Compute k mod 9: 5→5, 28→1, 19→1, 15→6, 26→8, 33→6, 12→3, 17→8, 10→1. Slot 1 contains {28, 19, 10}, giving a maximum chain length of 3.",
+        insight: "Chaining, linear probing, and double hashing yield easy, sure-shot marks."
+      },
+      {
+        id: 31, year: "GATE 2021 CS1 Q40", marks: 2, type: "MSQ", priority: "Similar May Come",
+        subject: "Algorithms", chapter: "Dynamic Programming",
+        question: "Rod-cutting prices are p[1..7] = [1, 5, 8, 9, 10, 17, 18]. Let R₇ be the maximum revenue for a rod of length 7. Which statements is/are CORRECT?",
+        options: [
+          "R₇ = 18",
+          "R₇ = 19",
+          "R₇ is achieved by three different solutions",
+          "R₇ cannot be achieved by a solution consisting of three pieces"
+        ],
+        answer: ["A", "C"],
+        solution: "Maximum revenue R₇ = 18, achieved by 3 distinct cuts: (7) = 18, (6 + 1) = 17 + 1 = 18, and (3 + 2 + 2) = 8 + 5 + 5 = 18 (which uses 3 pieces, so D is false).",
+        insight: "Standard DP (Rod Cutting, Matrix Chain, LCS, Knapsack) recurs steadily."
+      },
+
+      // ==================== THEORY OF COMPUTATION (5) ====================
+      {
+        id: 32, year: "GATE 2025 CS2 Q52", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Theory of Computation", chapter: "Regular Languages",
+        question: "Let Σ = {a, b, c} and #α(x) denote occurrences of α in x. Which of the following option(s) define(s) regular language(s)?",
+        options: [
+          "{a^m b^n | m, n ≥ 0}",
+          "{a, b}* ∩ {a^m b^n c^(m-n) | m ≥ n ≥ 0}",
+          "{w ∈ {a, b}* | #a(w) ≡ 2 (mod 7) and #b(w) ≡ 3 (mod 9)}",
+          "{w ∈ {a, b}* | #a(w) ≡ 2 (mod 7) and #a(w) = #b(w)}"
+        ],
+        answer: ["A", "C"],
+        solution: "A is a*b* (regular). C can be accepted by a 7×9 = 63-state DFA (regular). B forces m-n = 0 ⇒ {a^n b^n} (non-regular). D requires unbounded equality #a = #b (non-regular).",
+        insight: "Identifying Regular vs CFL vs Non-CFL appears in EVERY paper."
+      },
+      {
+        id: 33, year: "GATE 2023 Q24", marks: 1, type: "MSQ", priority: "Most Important",
+        subject: "Theory of Computation", chapter: "Closure Properties",
+        question: "Which of the following statements is/are CORRECT?",
+        options: [
+          "The intersection of two regular languages is regular",
+          "The intersection of two context-free languages is context-free",
+          "The intersection of two recursive languages is recursive",
+          "The intersection of two recursively enumerable languages is recursively enumerable"
+        ],
+        answer: ["A", "C", "D"],
+        solution: "CFLs are NOT closed under intersection (e.g., {a^n b^n c^m} ∩ {a^m b^n c^n} = {a^n b^n c^n}, which is not CF). Regular, Recursive, and RE languages are all closed under intersection.",
+        insight: "Memorizing the Chomsky Closure Table alone wins 2–4 marks every year."
+      },
+      {
+        id: 34, year: "GATE 2022 Q46", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Theory of Computation", chapter: "Undecidability",
+        question: "Which of the following problems is/are UNDECIDABLE?",
+        options: [
+          "Given two Turing machines M1 and M2, decide if L(M1) = L(M2)",
+          "Given a Turing machine M, decide if L(M) is regular",
+          "Given a Turing machine M, decide if M accepts all strings",
+          "Given a Turing machine M, decide if M takes more than 1073 steps on every string"
+        ],
+        answer: ["A", "B", "C"],
+        solution: "A, B, and C are non-trivial language properties of TMs ⇒ Undecidable by Rice's Theorem. D is DECIDABLE because in 1073 steps M can read at most 1073 input symbols; simulating M on all finitely many strings of length ≤ 1073 decides it.",
+        insight: "Bounded-step TM decidability appeared in 2016, 2021, AND 2022!"
+      },
+      {
+        id: 35, year: "GATE 2023 Q63", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Theory of Computation", chapter: "Finite Automata (DFA)",
+        question: "Consider the language L = {w ∈ {0, 1}* | w does NOT contain three or more consecutive 1's}. The minimum number of states in a DFA accepting L is:",
+        answerRange: [4, 4], displayAnswer: "4",
+        solution: "States track trailing 1s: q0 (0 trailing 1s, accept), q1 (1 trailing 1, accept), q2 (2 trailing 1s, accept), and q3 (dead/trap state after seeing 111, reject). Minimum = 4 states.",
+        insight: "Minimal DFA state-counting is a high-frequency 1–2M NAT."
+      },
+      {
+        id: 36, year: "GATE 2026 CS2 Q48", marks: 2, type: "MSQ", priority: "Similar May Come",
+        subject: "Theory of Computation", chapter: "Context-Free Languages",
+        question: "Let Σ = {a, b, c, d} and L = {a^i b^j c^k d^l | i, j, k, l ≥ 0}. Which of the following constraints ensure(s) that L is context-free?",
+        options: ["i + k = j + l", "i = k and j = l", "i = l and j = k", "i + j = k + l"],
+        answer: ["A", "C", "D"],
+        solution: "A: Push a's, pop on b's (or push b's if empty), match c's against b's / push c's, pop on d's ⇒ CFL. C: Nested a^i (b^j c^j) d^i ⇒ CFL. D: Push a's & b's, pop on c's & d's ⇒ CFL. B has crossing dependencies ⇒ non-CFL.",
+        insight: "Stack-matching patterns for 4-symbol languages repeat frequently (2018, 2026)."
+      },
+
+      // ==================== COMPILER DESIGN (5) ====================
+      {
+        id: 37, year: "GATE 2025 CS1 Q46", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Compiler Design", chapter: "Parsing (LL/FIRST/FOLLOW)",
+        question: "Which of the following statement(s) is/are TRUE while computing FIRST and FOLLOW during top-down parsing?",
+        options: [
+          "For a production A → ε, ε will be added to FIRST(A)",
+          "If there is any input right end marker ($), it will be added to FIRST(S), where S is the start symbol",
+          "For a production A → ε, ε will be added to FOLLOW(A)",
+          "If there is any input right end marker ($), it will be added to FOLLOW(S), where S is the start symbol"
+        ],
+        answer: ["A", "D"],
+        solution: "ε can only appear in FIRST sets (never FOLLOW). The input end-marker $ is placed in FOLLOW(S) (never FIRST).",
+        insight: "FIRST/FOLLOW & LL(1) table entries appear in nearly every GATE CS paper."
+      },
+      {
+        id: 38, year: "GATE 2025 CS2 Q40", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Compiler Design", chapter: "LR Parsing",
+        question: "Given CFG G: S → Aa | bAc | dc | bda, and A → d. Which ONE of the following statements is TRUE?",
+        options: [
+          "G is neither LALR(1) nor SLR(1)",
+          "G is CLR(1), not LALR(1)",
+          "G is LALR(1), not SLR(1)",
+          "G is LALR(1), also SLR(1)"
+        ],
+        answer: "C",
+        solution: "In SLR(1), FOLLOW(A) = {a, c}, causing a shift-reduce conflict on 'c' in the state containing S → d·c and A → d·. LALR(1) tracks exact lookaheads ('a' for A→d· here), resolving the conflict cleanly without R-R conflicts.",
+        insight: "Know the hierarchy LL(1)/SLR(1) ⊂ LALR(1) ⊂ CLR(1) and LR(0)/GOTO item counting."
+      },
+      {
+        id: 39, year: "GATE 2025 CS2 Q22", marks: 1, type: "MCQ", priority: "Most Important",
+        subject: "Compiler Design", chapter: "Syntax-Directed Translation",
+        question: "Given SDT rules:\nRule 1: R → AB {B.i = R.i - 1; A.i = B.i; R.i = A.i + 1;}\nRule 2: P → CD {P.i = C.i + D.i; D.i = C.i + 2;}\nRule 3: Q → EF {Q.i = E.i + F.i;}\nWhich ONE is CORRECT?",
+        options: [
+          "Rule 1 is S & L; Rule 2 is S not L; Rule 3 is neither",
+          "Rule 1 is neither; Rule 2 is S & L; Rule 3 is S & L",
+          "Rule 1 is neither; Rule 2 is not S and is L; Rule 3 is S & L",
+          "Rule 1 is S not L; Rule 2 is not S and is L; Rule 3 is S & L"
+        ],
+        answer: "C",
+        solution: "Rule 1: A.i depends on right sibling B.i (violates both S-attr and L-attr). Rule 2: D.i is inherited from left sibling C (L-attr, not S-attr). Rule 3: Only synthesized attribute Q.i (both S-attr and L-attr).",
+        insight: "SDD/SDT evaluation & S/L-attributed classification spiked hugely in 2021–2026."
+      },
+      {
+        id: 40, year: "GATE 2025 CS1 Q52", marks: 2, type: "NAT", priority: "Similar May Come",
+        subject: "Compiler Design", chapter: "Intermediate Code & Optimization",
+        question: "A 17-line 3-address code sequence (lines 1001 to 1017) has three conditional jumps:\n• 1009: if j <= 10 goto 1003\n• 1011: if i <= 10 goto 1002\n• 1017: if i <= 10 goto 1013\nHow many basic blocks is this code sequence split into?",
+        answerRange: [6, 6], displayAnswer: "6",
+        solution: "Identify Leaders: (1) First instruction: 1001; (2) Targets of jumps: 1002, 1003, 1013; (3) Instructions immediately following a jump: 1010, 1012. Unique leaders = {1001, 1002, 1003, 1010, 1012, 1013} ⇒ 6 basic blocks.",
+        insight: "Basic block counting, DAG nodes, and Liveness analysis are super easy 2M NATs."
+      },
+      {
+        id: 41, year: "GATE 2021 CS1 Q4", marks: 1, type: "MCQ", priority: "Not That Important",
+        subject: "Compiler Design", chapter: "Runtime Environments",
+        question: "Consider the statements:\nS1: The sequence of procedure calls corresponds to a preorder traversal of the activation tree.\nS2: The sequence of procedure returns corresponds to a postorder traversal of the activation tree.",
+        options: ["S1 is true and S2 is false", "S1 is false and S2 is true", "S1 is true and S2 is true", "S1 is false and S2 is false"],
+        answer: "C",
+        solution: "A procedure is called when its node is first entered (preorder), and returns after all its child calls finish (postorder). Both S1 and S2 are true.",
+        insight: "Runtime environments rarely get >1M; don't spend days on display/access links."
+      },
+
+      // ==================== OPERATING SYSTEMS (5) ====================
+      {
+        id: 42, year: "GATE 2024 CS2 Q37", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Operating Systems", chapter: "CPU Scheduling",
+        question: "Four processes have (Arrival Time, CPU Burst): A(0, 10), B(2, 6), C(4, 3), D(6, 7). What are the average waiting times under preemptive SRTF and Non-Preemptive SJF?",
+        options: ["SRTF = 6, NP-SJF = 7", "SRTF = 6, NP-SJF = 7.5", "SRTF = 7, NP-SJF = 7.5", "SRTF = 7, NP-SJF = 8.5"],
+        answer: "B",
+        solution: "SRTF Gantt: A(0-2), B(2-4), C(4-7), B(7-11), D(11-18), A(18-26) ⇒ WTs: A=16, B=3, C=0, D=5 ⇒ Avg = 24/4 = 6. NP-SJF Gantt: A(0-10), C(10-13), B(13-19), D(19-26) ⇒ WTs: A=0, C=6, B=11, D=13 ⇒ Avg = 30/4 = 7.5.",
+        insight: "Gantt-chart scheduling (SRTF/SJF/RR) is a guaranteed 2M question every year."
+      },
+      {
+        id: 43, year: "GATE 2024 CS1 Q57", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Operating Systems", chapter: "Processes & Threads",
+        question: "How many total times is the printf statement executed in the following code snippet?",
+        code: `int x = 3;\nwhile (x > 0) {\n  fork();\n  printf("hello");\n  wait(NULL);\n  x--;\n}`,
+        answerRange: [14, 14], displayAnswer: "14",
+        solution: "Iteration x=3: 1 process forks to 2 ⇒ 2 prints. Iteration x=2: 2 processes fork to 4 ⇒ 4 prints. Iteration x=1: 4 processes fork to 8 ⇒ 8 prints. Total = 2 + 4 + 8 = 14.",
+        insight: "fork() process-tree counting appeared in 2012, 2019, 2024, and 2026!"
+      },
+      {
+        id: 44, year: "GATE 2025 CS2 Q58", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Operating Systems", chapter: "Virtual Memory & Paging",
+        question: "A computer supports a 2³²-byte logical address space using 2-level hierarchical paging with 4096-byte pages. Each inner page table entry is 8 bytes. A logical address splits into a b-bit outer index, inner page offset, and page offset. Find b.",
+        answerRange: [11, 11], displayAnswer: "11",
+        solution: "Page offset = log₂(4096) = 12 bits. Entries per inner page = 4096 / 8 = 512 = 2⁹ ⇒ inner offset = 9 bits. Outer index b = 32 - 12 - 9 = 11 bits.",
+        insight: "Multi-level page table sizing/bit-splitting appears in almost every single paper."
+      },
+      {
+        id: 45, year: "GATE 2023 Q38", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Operating Systems", chapter: "Synchronization & Semaphores",
+        question: "5 threads invoke incr() [wait(s); X=X+1; signal(s);] and 3 threads invoke decr() [wait(s); X=X-1; signal(s);] on shared X=10. I-1 uses binary semaphore s=1; I-2 uses counting semaphore s=2. Minimum possible final values (V1, V2) are:",
+        options: ["15, 7", "7, 7", "12, 7", "12, 8"],
+        answer: "C",
+        solution: "With s=1 (mutual exclusion), final X is always 10 + 5 - 3 = 12. With s=2, one decr reads 10 and pauses while all 5 incrs run (X=15); then decr writes 10-1=9, and the remaining 2 decrs bring X down to 7.",
+        insight: "Semaphore concurrency min/max puzzles are classic 2M questions."
+      },
+      {
+        id: 46, year: "GATE 2026 CS1 Q35", marks: 1, type: "NAT", priority: "Similar May Come",
+        subject: "Operating Systems", chapter: "Deadlocks",
+        question: "A system has k instances of resource R shared by 5 processes. Each process requires a maximum of 2 instances (requested one at a time). What is the minimum value of k for the system to be deadlock-free?",
+        answerRange: [6, 6], displayAnswer: "6",
+        solution: "Using Pigeonhole Principle: max instances held without any process completing = 5 × (2 - 1) = 5. Adding 1 more instance guarantees at least one process finishes ⇒ k = 6.",
+        insight: "Pigeonhole deadlock formula Σ(Max_i - 1) + 1 is a free mark whenever it appears."
+      },
+
+      // ==================== DATABASES (5) ====================
+      {
+        id: 47, year: "GATE 2026 CS1 Q65", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Databases", chapter: "Normalization & Keys",
+        question: "Consider a relation R(A, B, C, D). If {A, B} and {A, C} are the only two candidate keys of R, then the number of superkeys of R is:",
+        answerRange: [6, 6], displayAnswer: "6",
+        solution: "Superkeys containing {A,B} = 2² = 4. Superkeys containing {A,C} = 2² = 4. Superkeys containing {A,B,C} = 2¹ = 2. By Inclusion-Exclusion: 4 + 4 - 2 = 6.",
+        insight: "Candidate key / superkey counting & 3NF/BCNF checks appear in ~95% of sets."
+      },
+      {
+        id: 48, year: "GATE 2025 CS2 Q54", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Databases", chapter: "SQL & Relational Algebra",
+        question: "Given Students(rollno, name, age, cgpa) and Enrolled(rollno, courseno, grade), which SQL query/queries retrieve the names of students enrolled in courseno 1470?",
+        options: [
+          "SELECT S.name FROM Students S WHERE EXISTS (SELECT * FROM Enrolled E WHERE E.courseno=1470 AND E.rollno=S.rollno);",
+          "SELECT S.name FROM Students S WHERE SIZEOF (SELECT * FROM Enrolled E WHERE E.courseno=1470 AND E.rollno=S.rollno) > 0;",
+          "SELECT S.name FROM Students S WHERE 0 < (SELECT COUNT(*) FROM Enrolled E WHERE E.courseno=1470 AND E.rollno=S.rollno);",
+          "SELECT S.name FROM Students S NATURAL JOIN Enrolled E WHERE E.courseno=1470;"
+        ],
+        answer: ["A", "C", "D"],
+        solution: "SIZEOF is not a valid SQL function (B is invalid). EXISTS (A), COUNT(*) > 0 (C), and NATURAL JOIN on common attribute rollno (D) are all valid and return the required student names.",
+        insight: "SQL nested queries (EXISTS/NOT EXISTS/GROUP BY/ALL/ANY) are tested every year."
+      },
+      {
+        id: 49, year: "GATE 2024 CS1 Q46", marks: 2, type: "MSQ", priority: "Most Important",
+        subject: "Databases", chapter: "Transactions & Concurrency",
+        question: "Consider schedule S over T1, T2, T3:\nS: r1(z); w1(z); r2(x); r3(y); w3(y); r2(y); w2(x); w2(y);\nWhich of the following serial schedules is/are conflict equivalent to S?",
+        options: ["T1 T2 T3", "T1 T3 T2", "T3 T2 T1", "T3 T1 T2"],
+        answer: ["B", "C", "D"],
+        solution: "Conflict edges: on y, w3(y) precedes r2(y) and w2(y) ⇒ T3 → T2. T1 only accesses z (no conflicts with T2 or T3). Any serial order placing T3 before T2 is conflict equivalent: B, C, and D.",
+        insight: "Conflict serializability precedence graphs are among the easiest guaranteed 2M in GATE."
+      },
+      {
+        id: 50, year: "GATE 2023 Q62", marks: 2, type: "NAT", priority: "Similar May Come",
+        subject: "Databases", chapter: "Indexing (B / B+ Trees)",
+        question: "An ordered database file has 25,000 fixed-length records (100 B each, primary key 15 B), block-aligned with block size 1024 B and block pointer 5 B. Binary search on the primary index takes ceil(log₂ b) accesses. Worst-case block accesses to identify the data block?",
+        answerRange: [6, 6], displayAnswer: "6",
+        solution: "Data records/block = floor(1024/100) = 10 ⇒ 25,000/10 = 2500 data blocks. Primary index has 1 entry/data block (size 15+5 = 20 B) ⇒ floor(1024/20) = 51 entries/index block ⇒ ceil(2500/51) = 50 index blocks. Binary search = ceil(log₂ 50) = 6.",
+        insight: "B/B+ tree order & index block math appears in ~70% of papers."
+      },
+      {
+        id: 51, year: "GATE 2024 CS2 Q20", marks: 1, type: "MCQ", priority: "Not That Important",
+        subject: "Databases", chapter: "ER Model",
+        question: "In the context of owner and weak entity sets in the ER data model, which one of the following statements is TRUE?",
+        options: [
+          "The weak entity set MUST have total participation in the identifying relationship",
+          "The owner entity set MUST have total participation in the identifying relationship",
+          "Both weak and owner entity sets MUST have total participation",
+          "Neither weak nor owner entity set MUST have total participation"
+        ],
+        answer: "A",
+        solution: "A weak entity cannot exist without an identifying owner entity, so its participation in the identifying relationship is always total (represented by a double line).",
+        insight: "ER-to-tables mapping is quick to learn (30 mins) and occasionally gives 1–2 easy marks."
+      },
+
+      // ==================== COMPUTER NETWORKS (4) ====================
+      {
+        id: 52, year: "GATE 2024 CS1 Q58", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Computer Networks", chapter: "IPv4 & CIDR Routing",
+        question: "Router forwarding table:\n• 10.1.1.0/24 → R1\n• 10.1.1.128/25 → R2\n• 10.1.1.64/26 → R3\n• 10.1.1.192/26 → R4\nThe router forwards 20 packets each to 5 hosts: 10.1.1.16, 10.1.1.72, 10.1.1.132, 10.1.1.191, and 10.1.1.205. How many packets are forwarded via R2?",
+        answerRange: [40, 40], displayAnswer: "40",
+        solution: "Longest Prefix Match: .16 → R1 (/24); .72 → R3 (/26: 64–127); .132 → R2 (/25: 128–255); .191 → R2 (/25); .205 → R4 (/26: 192–255). Two hosts (.132, .191) use R2 ⇒ 2 × 20 = 40 packets.",
+        insight: "CIDR longest prefix matching & subnetting appear in almost every single set!"
+      },
+      {
+        id: 53, year: "GATE 2024 CS1 Q65", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Computer Networks", chapter: "IPv4 Fragmentation",
+        question: "An IP datagram of size 1420 bytes (including 20 B IP header) travels over Link 1 (MTU = 542 bytes) and then Link 2 (MTU = 360 bytes). How many fragments are delivered at the receiver?",
+        answerRange: [6, 6], displayAnswer: "6",
+        solution: "Initial payload = 1400 B. Link 1 max payload = floor(522/8)×8 = 520 B ⇒ 3 fragments (520, 520, 360 B payload). Link 2 max payload = floor(340/8)×8 = 336 B ⇒ each of the 3 fragments splits into 2 (520→336+184; 520→336+184; 360→336+24) ⇒ 6 total fragments.",
+        insight: "Multi-hop IPv4 fragmentation is a huge recent favorite (2021, 2024, 2025)."
+      },
+      {
+        id: 54, year: "GATE 2026 CS1 Q45", marks: 2, type: "MCQ", priority: "Most Important",
+        subject: "Computer Networks", chapter: "Flow Control & Sliding Window",
+        question: "Sliding window protocol operates over a lossless link: frame size = 1000 bits, bandwidth = 100 kbps, one-way propagation delay = 100 ms, negligible ACK/processing time. Minimum window size W for 100% link utilization is:",
+        options: ["10", "21", "20", "11"],
+        answer: "B",
+        solution: "T_t = 1000 / 100,000 = 10 ms. Ratio a = T_p / T_t = 100 / 10 = 10. For 100% link utilization, W ≥ 1 + 2a = 1 + 20 = 21 frames.",
+        insight: "Stop-and-Wait / GBN / SR utilization & sequence-bit math is guaranteed 2M."
+      },
+      {
+        id: 55, year: "GATE 2026 CS2 Q58", marks: 2, type: "NAT", priority: "Most Important",
+        subject: "Computer Networks", chapter: "TCP Congestion Control",
+        question: "A new TCP connection has receiver advertised window = 48 KB, MSS = 2 KB, and slow-start threshold = 16 KB. Assuming no timeouts or duplicate ACKs, how many rounds of transmission are required to reach the congestion avoidance phase?",
+        answerRange: [4, 4], displayAnswer: "4",
+        solution: "In Slow Start, cwnd starts at 1 MSS (2 KB) and doubles each round: Round 1 (2 KB) → Round 2 (4 KB) → Round 3 (8 KB) → Round 4 (16 KB = ssthresh, entering Congestion Avoidance). Official Key: 4.",
+        insight: "TCP Slow Start / AIMD / cwnd tracking & 3-way handshake appear every year."
+      }
+    ];
+
+    const ROADMAP_PHASES = [
+      {
+        id: "p1", title: "Phase 1 (Days 1–10): Fast High-ROI Wins", estMarks: 22,
+        desc: "Lock in the easiest, highest-repeat marks first: General Aptitude (daily 30m), C & Data Structures, Digital Logic, and TOC Core.",
+        tasks: [
+          { id: "t1", text: "General Aptitude: Ratios, Percentages, Probability, Verbal Logic (daily 30m)", marks: 6 },
+          { id: "t2", text: "C Programming: Pointers, 2D Arrays, Static variables & Recursion tracing", marks: 5 },
+          { id: "t3", text: "Data Structures: BST Traversals, Binary Heaps (array indices/leaves), Stack/Queue", marks: 5 },
+          { id: "t4", text: "Digital Logic: IEEE 754 Single-Precision, 2's Complement Overflow, 4-var K-Map", marks: 4 },
+          { id: "t5", text: "TOC Core: Minimal DFA, Regular vs CFL, Chomsky Closure Table, Rice's Theorem", marks: 6 }
+        ]
+      },
+      {
+        id: "p2", title: "Phase 2 (Days 11–22): Core Systems Powerhouse", estMarks: 20,
+        desc: "Master the 3 most predictable core CS subjects: Operating Systems, Databases, and Compiler Design.",
+        tasks: [
+          { id: "t6", text: "OS: CPU Scheduling (SRTF/SJF/RR), fork() trees, Deadlocks (Pigeonhole & Banker's)", marks: 5 },
+          { id: "t7", text: "OS: Multi-level Page Tables, TLB EMAT, LRU/OPT Page Faults, Semaphores", marks: 5 },
+          { id: "t8", text: "DBMS: Candidate/Superkeys, 3NF/BCNF, Lossless Join, Conflict Serializability", marks: 5 },
+          { id: "t9", text: "DBMS: SQL (EXISTS/GROUP BY/ALL/ANY), Relational Algebra, B+ Tree Order", marks: 4 },
+          { id: "t10", text: "Compiler Design: FIRST/FOLLOW, LL(1), LR(0)/SLR/LALR, S/L-Attributed SDD, Basic Blocks", marks: 5 }
+        ]
+      },
+      {
+        id: "p3", title: "Phase 3 (Days 23–34): High-Weightage Heavyweights", estMarks: 18,
+        desc: "Capture the highest-frequency numericals from COA, Computer Networks, and Algorithms.",
+        tasks: [
+          { id: "t11", text: "COA: Direct/Set-Associative Cache Mapping, Tag bits, L1/L2 AMAT, WB vs WT", marks: 5 },
+          { id: "t12", text: "COA: Instruction Pipelining Speedup with Stalls & Clock-Rate Changes, Formats", marks: 4 },
+          { id: "t13", text: "CN: CIDR Longest Prefix Match, Subnetting, Multi-hop IPv4 Fragmentation", marks: 5 },
+          { id: "t14", text: "CN: Sliding Window Efficiency (1+2a), TCP Slow Start/AIMD & 3-Way Handshake", marks: 4 },
+          { id: "t15", text: "Algorithms: Master Theorem, MST Cut/Cycle Properties, DFS/BFS Trees, Hashing", marks: 5 }
+        ]
+      },
+      {
+        id: "p4", title: "Phase 4 (Days 35–42): Engineering Maths Selective 80/20", estMarks: 10,
+        desc: "Target only the high-repeat Math chapters—skip lengthy proofs and obscure topics.",
+        tasks: [
+          { id: "t16", text: "Discrete Math: Propositional & First-Order Logic, Relations (Equivalence/Poset)", marks: 4 },
+          { id: "t17", text: "Linear Algebra: Eigenvalues (A^k, trace, det), Rank & Linear Systems (Ax=b)", marks: 3 },
+          { id: "t18", text: "Probability & Graphs: Bayes' Theorem, Conditional Prob, Chromatic/Planar Graphs", marks: 3 }
+        ]
+      },
+      {
+        id: "p5", title: "Phase 5 (Days 43–50): Timed Mocks & Rapid Revision", estMarks: 5,
+        desc: "Zero new topics. Simulate exam pressure using 2024–2026 official sets and revise your mistake notebook.",
+        tasks: [
+          { id: "t19", text: "Attempt GATE 2024 CS1 & CS2 as 3-hour timed mocks + full error analysis", marks: 2 },
+          { id: "t20", text: "Attempt GATE 2025 & 2026 sets as timed mocks + revise Short Notes & Formula Sheet", marks: 3 }
+        ]
+      }
+    ];
+
+    const OUT_OF_SYLLABUS = [
+      { title: "Software Engineering", items: "COCOMO, Cyclomatic Complexity, Cohesion/Coupling, Black/White-box Testing, SRS, DFDs" },
+      { title: "Web Technologies", items: "HTML tables/tags, XML vs HTML, CSS, Base URLs" },
+      { title: "Numerical Methods", items: "Newton-Raphson, Bisection, Secant, Trapezoidal & Simpson's 1/3rd Rule" },
+      { title: "Network Security & Crypto", items: "RSA math, Digital Signatures, SHA-1/DES, Firewalls, Birthday Attack" },
+      { title: "Legacy Networks", items: "Token Ring, IEEE 802.11 Wireless, IPv6 headers, Token Bucket, Manchester Encoding" },
+      { title: "Heavy NP-Completeness", items: "Complex polynomial-time reductions (focus on core P/NP basics only)" }
+    ];
+
+    const LOW_ROI_TRAPS = [
+      { topic: "Digital Logic: Quine-McCluskey & Booth's Algorithm", reason: "High time investment, <10% repeat rate. Just learn Booth's bit-transition count trick (5 mins)." },
+      { topic: "COA: Microprogrammed Control Unit & ALU Gate Design", reason: "Rarely asked compared to Cache (95%) and Pipelining (90%)." },
+      { topic: "Engg Math: Generating Functions & Deep Group Isomorphism", reason: "At most 1 question every 2–3 years; prioritize Logic, Linear Algebra & Bayes instead." },
+      { topic: "TOC: Formal Pumping Lemma Proofs & TM State Diagrams", reason: "GATE tests language classification & Rice's Theorem, not writing 15-state TMs." },
+      { topic: "Compiler Design: Runtime Access Links & Displays", reason: "Almost never asked in recent years; stick to FIRST/FOLLOW, LR, SDD, and Basic Blocks." },
+      { topic: "OS: C-LOOK/SCAN Disk Scheduling & File Allocation Math", reason: "Lower frequency than Paging, CPU Scheduling, and Semaphores." },
+      { topic: "DBMS: B+ Tree Deletion/Rebalancing & Thomas Write Rule", reason: "Insertion/order math is enough; skip complex deletion rebalancing cases." },
+      { topic: "CN: Pure ALOHA Derivations & Obscure Socket API Flags", reason: "Focus on CIDR, IPv4 Fragmentation, Sliding Window, and TCP Congestion Control." }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'gate2027_cs_pyq_tracker_v2';
+    const LEGACY_KEY = 'gate2027_pyq_hub_v1';
+    let state = {
+      solvedMap: {},    // { [id]: { solvedAt: ISOString, type, marks } }
+      attempts: {},     // { [id]: { correct: bool, userAnswer: any } }
+      bookmarks: {},    // { [id]: true }
+      roadmap: {},      // { [taskId]: true }
+      studyMode: 'full',
+      statusTab: 'All',
+      sortBy: 'default',
+      priorityFilter: 'All',
+      typeFilter: 'All',
+      lastSavedAt: null,
+      gistToken: '',
+      gistId: ''
+    };
+
+    function formatDateTime(isoString) {
+      if (!isoString) return '';
+      try {
+        return new Date(isoString).toLocaleString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      } catch (e) { return isoString; }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        } else {
+          // Migrate from v1 if present
+          const oldRaw = localStorage.getItem(LEGACY_KEY);
+          if (oldRaw) {
+            const old = JSON.parse(oldRaw);
+            state.bookmarks = old.bookmarks || {};
+            state.roadmap = old.roadmap || {};
+            state.studyMode = old.studyMode || 'full';
+            if (old.solved) {
+              Object.keys(old.solved).forEach(id => {
+                state.attempts[id] = old.solved[id];
+                if (old.solved[id].correct) {
+                  const q = PYQ_DATA.find(x => String(x.id) === String(id));
+                  state.solvedMap[id] = {
+                    solvedAt: new Date().toISOString(),
+                    type: q ? q.type : 'MCQ',
+                    marks: q ? q.marks : 1
+                  };
+                }
+              });
+            }
+            saveState();
+          }
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      try {
+        state.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.error(e); }
+      updateHeaderAndDashboardStats();
+      renderRecentActivity();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) btn.classList.add('tab-active');
+        else btn.classList.remove('tab-active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToPyq(subject, chapter = 'All') {
+      document.getElementById('pyq-subject').value = subject;
+      populateChapterDropdown(subject);
+      document.getElementById('pyq-chapter').value = chapter;
+      document.getElementById('pyq-search').value = '';
+      setStatusTab('All', false);
+      setPriorityFilter('All', false);
+      setTypeFilter('All', false);
+      renderPYQs();
+      switchTab('pyq');
+    }
+
+    function openSolvedCategory() {
+      document.getElementById('pyq-search').value = '';
+      document.getElementById('pyq-subject').value = 'All';
+      populateChapterDropdown('All');
+      setPriorityFilter('All', false);
+      setTypeFilter('All', false);
+      state.sortBy = 'recent_solved';
+      document.getElementById('pyq-sort').value = 'recent_solved';
+      setStatusTab('Solved', false);
+      renderPYQs();
+      switchTab('pyq');
+    }
+
+    // =========================================================================
+    // 4. RENDER DASHBOARD
+    // =========================================================================
+    function renderWeightageChart() {
+      const container = document.getElementById('weightage-chart');
+      container.innerHTML = SUBJECTS_META.map(s => {
+        const widthPct = Math.round((s.avg / 15) * 100);
+        const roiClass = s.roi === 'S-Tier'
+          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+          : 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30';
+        return `
+          <div onclick="jumpToPyq('${s.name}')" class="group cursor-pointer rounded-xl border border-slate-800/80 bg-slate-900/50 p-3 transition hover:border-indigo-500/50 hover:bg-slate-800/70">
+            <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-200 group-hover:text-white">${s.name}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400">Effort: <strong class="text-slate-300">${s.effort}</strong></span>
+                <span class="rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${roiClass}">${s.roi}</span>
+                <span class="w-16 text-right font-mono font-bold text-white">${s.range} M</span>
+              </div>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full rounded-full bg-gradient-to-r ${s.color}" style="width: ${widthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateHeaderAndDashboardStats() {
+      const total = PYQ_DATA.length;
+      const solvedIds = Object.keys(state.solvedMap);
+      const solvedCount = solvedIds.length;
+
+      const attemptIds = Object.keys(state.attempts);
+      const correctCount = attemptIds.filter(id => state.attempts[id].correct).length;
+      const acc = attemptIds.length ? Math.round((correctCount / attemptIds.length) * 100) : (solvedCount ? 100 : 0);
+
+      // Total marks practiced & Solved Today count
+      const todayStr = new Date().toDateString();
+      let marksPracticed = 0;
+      let solvedToday = 0;
+      solvedIds.forEach(id => {
+        const entry = state.solvedMap[id];
+        marksPracticed += Number(entry.marks || 0);
+        if (entry.solvedAt && new Date(entry.solvedAt).toDateString() === todayStr) {
+          solvedToday++;
+        }
+      });
+
+      document.getElementById('header-solved').textContent = `${solvedCount}/${total}`;
+      document.getElementById('header-accuracy').textContent = `${acc}%`;
+      document.getElementById('dash-solved').textContent = solvedCount;
+      document.getElementById('dash-marks-practiced').textContent = `${marksPracticed}M`;
+      document.getElementById('dash-today-badge').textContent = `${solvedToday} Today`;
+      document.getElementById('dash-acc-badge').textContent = `${acc}% Acc`;
+      document.getElementById('dash-progress-bar').style.width = `${Math.round((solvedCount / total) * 100)}%`;
+
+      const saveEl = document.getElementById('save-status');
+      if (saveEl) {
+        saveEl.textContent = state.lastSavedAt
+          ? `Saved locally • ${new Date(state.lastSavedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}`
+          : 'Saved locally';
+      }
+
+      // Update PYQ category tab counts
+      const bookmarkedCount = Object.keys(state.bookmarks).length;
+      const cntAll = document.getElementById('cnt-all');
+      if (cntAll) {
+        cntAll.textContent = total;
+        document.getElementById('cnt-unsolved').textContent = total - solvedCount;
+        document.getElementById('cnt-solved').textContent = solvedCount;
+        document.getElementById('cnt-bookmarked').textContent = bookmarkedCount;
+      }
+    }
+
+    function renderRecentActivity() {
+      const container = document.getElementById('recent-activity-list');
+      if (!container) return;
+
+      const entries = Object.entries(state.solvedMap)
+        .map(([id, meta]) => ({ id: Number(id), ...meta, q: PYQ_DATA.find(x => x.id === Number(id)) }))
+        .filter(item => item.q)
+        .sort((a, b) => new Date(b.solvedAt) - new Date(a.solvedAt))
+        .slice(0, 6);
+
+      if (!entries.length) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-5 text-center text-xs text-slate-400">
+            No questions solved yet. Solve any PYQ in the <button onclick="switchTab('pyq')" class="font-semibold text-indigo-400 underline">PYQ Explorer</button> to record your timestamped progress here.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(item => `
+        <div onclick="openSolvedCategory()" class="flex cursor-pointer flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-xs transition hover:border-emerald-500/40 hover:bg-slate-800/70">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">✓ ${item.q.year}</span>
+            <span class="font-semibold text-slate-200">${item.q.subject}</span>
+            <span class="text-slate-500">› ${item.q.chapter}</span>
+            <span class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">${item.q.marks}M</span>
+          </div>
+          <span class="font-mono text-[11px] text-emerald-300">${formatDateTime(item.solvedAt)}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. DROPDOWNS & TOPIC BLUEPRINT MATRIX
+    // =========================================================================
+    function priorityBadge(priority) {
+      if (priority === 'Most Important') return 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+      if (priority === 'Similar May Come') return 'border-amber-500/40 bg-amber-500/15 text-amber-300';
+      return 'border-rose-500/40 bg-rose-500/15 text-rose-300';
+    }
+
+    function populateDropdowns() {
+      const bpSubj = document.getElementById('bp-subject-filter');
+      const pyqSubj = document.getElementById('pyq-subject');
+      const opts = SUBJECTS_META.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+      bpSubj.innerHTML = `<option value="All">All 11 Subjects</option>${opts}`;
+      pyqSubj.innerHTML = `<option value="All">All Subjects (11)</option>${opts}`;
+      populateChapterDropdown('All');
+    }
+
+    function populateChapterDropdown(subject) {
+      const chapSelect = document.getElementById('pyq-chapter');
+      let chapters = [];
+      if (subject === 'All') {
+        BLUEPRINT_DATA.forEach(b => b.chapters.forEach(c => chapters.push(c.name)));
+      } else {
+        const found = BLUEPRINT_DATA.find(b => b.subject === subject);
+        if (found) chapters = found.chapters.map(c => c.name);
+      }
+      const unique = [...new Set(chapters)];
+      chapSelect.innerHTML = `<option value="All">All Chapters</option>` + unique.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderBlueprint() {
+      const subjFilter = document.getElementById('bp-subject-filter').value;
+      const prioFilter = document.getElementById('bp-priority-filter').value;
+      const container = document.getElementById('blueprint-container');
+
+      const blocks = BLUEPRINT_DATA.filter(b => subjFilter === 'All' || b.subject === subjFilter).map(b => {
+        const chaps = b.chapters.filter(c => prioFilter === 'All' || c.priority === prioFilter);
+        if (!chaps.length) return '';
+        const meta = SUBJECTS_META.find(s => s.name === b.subject);
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-card p-5 shadow-lg">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-white">${b.subject}</h3>
+                <p class="text-[11px] text-slate-400">Avg Weightage: <strong class="font-mono text-indigo-300">${meta ? meta.range : ''} Marks</strong> • Effort: ${meta ? meta.effort : ''}</p>
+              </div>
+              <button onclick="jumpToPyq('${b.subject}')" class="rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-600 hover:text-white">
+                Practice ${b.subject} PYQs →
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              ${chaps.map(c => `
+                <div class="flex flex-col justify-between rounded-xl border border-slate-800/90 bg-slate-900/60 p-4">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="text-sm font-bold text-slate-100">${c.name}</h4>
+                      <span class="shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-semibold ${priorityBadge(c.priority)}">${c.priority}</span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-400">
+                      <span class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">${c.freq}</span>
+                      <span class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-amber-300">${c.marks}</span>
+                    </div>
+                    <p class="mt-2.5 text-xs leading-relaxed text-slate-400"><strong class="text-slate-300">2027 Trigger:</strong> ${c.trigger}</p>
+                  </div>
+                  <button onclick="jumpToPyq('${b.subject}', '${c.name}')" class="mt-3 self-start text-xs font-semibold text-indigo-400 hover:text-indigo-300">
+                    Practice Chapter PYQs →
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).filter(Boolean);
+
+      container.innerHTML = blocks.length
+        ? blocks.join('')
+        : `<div class="rounded-2xl border border-slate-800 bg-card p-10 text-center text-sm text-slate-400">No chapters match your filters.</div>`;
+    }
+
+    // =========================================================================
+    // 6. PYQ FILTERS & PRACTICE EXPLORER
+    // =========================================================================
+    function onPyqSubjectChange() {
+      const subj = document.getElementById('pyq-subject').value;
+      populateChapterDropdown(subj);
+      renderPYQs();
+    }
+
+    function setPriorityFilter(val, shouldRender = true) {
+      state.priorityFilter = val;
+      document.querySelectorAll('.p-pill').forEach(btn => {
+        if (btn.dataset.p === val) {
+          btn.className = 'p-pill rounded-lg border border-indigo-500/60 bg-indigo-500/20 px-2.5 py-1 text-xs font-medium text-indigo-200';
+        } else {
+          btn.className = 'p-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500';
+        }
+      });
+      if (shouldRender) renderPYQs();
+    }
+
+    function setTypeFilter(val, shouldRender = true) {
+      state.typeFilter = val;
+      document.querySelectorAll('.t-pill').forEach(btn => {
+        if (btn.dataset.t === val) {
+          btn.className = 't-pill rounded-lg border border-indigo-500/60 bg-indigo-500/20 px-2.5 py-1 text-xs font-medium text-indigo-200';
+        } else {
+          btn.className = 't-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500';
+        }
+      });
+      if (shouldRender) renderPYQs();
+    }
+
+    function setStatusTab(val, shouldRender = true) {
+      state.statusTab = val;
+      document.querySelectorAll('.st-tab').forEach(btn => {
+        if (btn.dataset.st === val) {
+          btn.className = 'st-tab rounded-xl border border-indigo-500/60 bg-indigo-500/20 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition';
+        } else {
+          btn.className = 'st-tab rounded-xl border border-slate-800 bg-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-600';
+        }
+      });
+      if (shouldRender) renderPYQs();
+    }
+
+    function onSortChange() {
+      state.sortBy = document.getElementById('pyq-sort').value;
+      renderPYQs();
+    }
+
+    function clearPyqFilters() {
+      document.getElementById('pyq-search').value = '';
+      document.getElementById('pyq-subject').value = 'All';
+      populateChapterDropdown('All');
+      state.sortBy = 'default';
+      document.getElementById('pyq-sort').value = 'default';
+      setStatusTab('All', false);
+      setPriorityFilter('All', false);
+      setTypeFilter('All', false);
+      renderPYQs();
+    }
+
+    function extractYearNum(yearStr) {
+      const m = String(yearStr).match(/20\d{2}/);
+      return m ? Number(m[0]) : 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderPYQs() {
+      const search = document.getElementById('pyq-search').value.trim().toLowerCase();
+      const subj = document.getElementById('pyq-subject').value;
+      const chap = document.getElementById('pyq-chapter').value;
+
+      let filtered = PYQ_DATA.filter(q => {
+        if (subj !== 'All' && q.subject !== subj) return false;
+        if (chap !== 'All' && q.chapter !== chap) return false;
+        if (state.priorityFilter !== 'All' && q.priority !== state.priorityFilter) return false;
+        if (state.typeFilter !== 'All' && q.type !== state.typeFilter) return false;
+        if (state.statusTab === 'Solved' && !state.solvedMap[q.id]) return false;
+        if (state.statusTab === 'Unsolved' && state.solvedMap[q.id]) return false;
+        if (state.statusTab === 'Bookmarked' && !state.bookmarks[q.id]) return false;
+        if (search) {
+          const hay = `${q.year} ${q.subject} ${q.chapter} ${q.question} ${q.code || ''} ${q.insight}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      // Apply Sorting
+      if (state.sortBy === 'recent_solved') {
+        filtered.sort((a, b) => {
+          const tA = state.solvedMap[a.id] ? new Date(state.solvedMap[a.id].solvedAt).getTime() : 0;
+          const tB = state.solvedMap[b.id] ? new Date(state.solvedMap[b.id].solvedAt).getTime() : 0;
+          return tB - tA;
+        });
+      } else if (state.sortBy === 'oldest_solved') {
+        filtered.sort((a, b) => {
+          const tA = state.solvedMap[a.id] ? new Date(state.solvedMap[a.id].solvedAt).getTime() : Infinity;
+          const tB = state.solvedMap[b.id] ? new Date(state.solvedMap[b.id].solvedAt).getTime() : Infinity;
+          return tA - tB;
+        });
+      } else if (state.sortBy === 'year_desc') {
+        filtered.sort((a, b) => extractYearNum(b.year) - extractYearNum(a.year));
+      } else if (state.sortBy === 'marks_desc') {
+        filtered.sort((a, b) => b.marks - a.marks);
+      }
+
+      document.getElementById('pyq-count').textContent = `Showing ${filtered.length} of ${PYQ_DATA.length} verified GATE PYQs`;
+      const list = document.getElementById('pyq-list');
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="rounded-2xl border border-slate-800 bg-card p-10 text-center text-sm text-slate-400">No PYQs match your current category or filters.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(q => {
+        const solvedMeta = state.solvedMap[q.id];
+        const attemptObj = state.attempts[q.id];
+        const isBookmarked = !!state.bookmarks[q.id];
+        const typeColor = q.type === 'MCQ' ? 'bg-blue-500/15 text-blue-300' : (q.type === 'MSQ' ? 'bg-purple-500/15 text-purple-300' : 'bg-cyan-500/15 text-cyan-300');
+        const letters = ['A', 'B', 'C', 'D'];
+
+        let inputHtml = '';
+        if (q.type === 'MCQ') {
+          inputHtml = `<div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            ${q.options.map((opt, idx) => {
+              const L = letters[idx];
+              const checked = attemptObj && attemptObj.userAnswer === L ? 'checked' : '';
+              return `
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-200 transition hover:border-indigo-500/50">
+                  <input type="radio" name="q-${q.id}" value="${L}" ${checked} class="mt-0.5 accent-indigo-500" />
+                  <span><strong class="font-mono text-indigo-400">${L})</strong> ${escapeHtml(opt)}</span>
+                </label>`;
+            }).join('')}
+          </div>`;
+        } else if (q.type === 'MSQ') {
+          inputHtml = `
+            <p class="mt-3 text-[11px] font-medium text-purple-300/90">MSQ: Select ALL correct options (Exact match required; 0 negative marking in GATE).</p>
+            <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              ${q.options.map((opt, idx) => {
+                const L = letters[idx];
+                const checked = attemptObj && Array.isArray(attemptObj.userAnswer) && attemptObj.userAnswer.includes(L) ? 'checked' : '';
+                return `
+                  <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-200 transition hover:border-purple-500/50">
+                    <input type="checkbox" name="q-${q.id}" value="${L}" ${checked} class="mt-0.5 accent-purple-500" />
+                    <span><strong class="font-mono text-purple-400">${L})</strong> ${escapeHtml(opt)}</span>
+                  </label>`;
+              }).join('')}
+            </div>`;
+        } else {
+          const val = attemptObj ? attemptObj.userAnswer : '';
+          inputHtml = `
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <input id="nat-${q.id}" type="number" step="any" value="${val}" placeholder="Enter numeric answer..." class="w-56 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 font-mono text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+              <span class="text-[11px] text-slate-400">NAT (No negative marking)</span>
+            </div>`;
+        }
+
+        let feedbackHtml = '';
+        if (attemptObj) {
+          const ok = attemptObj.correct;
+          const officialKey = q.type === 'MSQ' ? q.answer.join(', ') : (q.type === 'NAT' ? q.displayAnswer : q.answer);
+          feedbackHtml = `
+            <div class="mt-4 rounded-xl border p-3.5 text-xs ${ok ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200' : 'border-rose-500/40 bg-rose-500/10 text-rose-200'}">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-semibold">
+                <span>${ok ? '✓ Correct!' : '✗ Incorrect'}</span>
+                <span class="font-mono">Official Key: ${officialKey}</span>
+              </div>
+            </div>`;
+        }
+
+        const solvedBadgeHtml = solvedMeta ? `
+          <div class="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+            <span>✓ Solved • ${formatDateTime(solvedMeta.solvedAt)}</span>
+          </div>` : '';
+
+        return `
+          <article class="rounded-2xl border ${solvedMeta ? 'border-emerald-500/30' : 'border-slate-800'} bg-card p-5 shadow-lg transition hover:border-slate-700">
+            <!-- Top Metadata -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-200">${q.year}</span>
+                <span class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">${q.marks}M</span>
+                <span class="rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${typeColor}">${q.type}</span>
+                <span class="rounded-md border px-2 py-0.5 text-[11px] font-semibold ${priorityBadge(q.priority)}">${q.priority}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400">${q.subject} <span class="text-slate-600">›</span> ${q.chapter}</span>
+                <button onclick="toggleBookmark(${q.id})" title="Bookmark question" class="rounded-lg border border-slate-800 p-1.5 transition hover:border-amber-500/50 ${isBookmarked ? 'text-amber-400 bg-amber-500/10' : 'text-slate-500'}">
+                  <svg class="h-4 w-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            ${solvedBadgeHtml}
+
+            <!-- Question Text -->
+            <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-100">${escapeHtml(q.question)}</p>
+            ${q.code ? `<pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-obsidian p-3.5 text-xs text-emerald-300"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+
+            <!-- Interactive Answer Area -->
+            ${inputHtml}
+
+            <!-- Action Buttons -->
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <button onclick="checkAnswer(${q.id})" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500">
+                Check Answer
+              </button>
+              <button onclick="toggleSolution(${q.id})" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800">
+                Show / Hide Solution
+              </button>
+              ${solvedMeta
+                ? `<button onclick="markUnsolved(${q.id})" class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300 transition hover:bg-rose-600 hover:text-white">Mark Unsolved</button>`
+                : `<button onclick="markAsSolved(${q.id})" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300 transition hover:bg-emerald-600 hover:text-white">✓ Mark as Solved</button>`
+              }
+              ${attemptObj ? `<button onclick="resetAnswer(${q.id})" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-400 transition hover:text-white">Re-attempt / Reset Answer</button>` : ''}
+            </div>
+
+            <!-- Instant Feedback -->
+            ${feedbackHtml}
+
+            <!-- Collapsible Solution & 2027 Insight -->
+            <div id="sol-${q.id}" class="${attemptObj ? '' : 'hidden'} mt-4 space-y-3 border-t border-slate-800/80 pt-4">
+              <div class="rounded-xl bg-slate-900/80 p-3.5 text-xs leading-relaxed text-slate-300">
+                <span class="font-bold text-white">Step-by-Step Solution:</span> ${escapeHtml(q.solution)}
+              </div>
+              <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                <span class="font-bold text-amber-400">2027 Pattern Insight:</span> ${escapeHtml(q.insight)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function checkAnswer(id) {
+      const q = PYQ_DATA.find(x => x.id === id);
+      if (!q) return;
+
+      let userAnswer = null;
+      let correct = false;
+
+      if (q.type === 'MCQ') {
+        const selected = document.querySelector(`input[name="q-${id}"]:checked`);
+        if (!selected) { showToast('Please select an option first.'); return; }
+        userAnswer = selected.value;
+        correct = (userAnswer.toUpperCase() === q.answer.toUpperCase());
+      } else if (q.type === 'MSQ') {
+        const checked = Array.from(document.querySelectorAll(`input[name="q-${id}"]:checked`)).map(el => el.value.toUpperCase()).sort();
+        if (!checked.length) { showToast('Please select at least one option.'); return; }
+        userAnswer = checked;
+        const expected = [...q.answer].map(x => x.toUpperCase()).sort();
+        correct = checked.length === expected.length && checked.every((v, i) => v === expected[i]);
+      } else {
+        const raw = document.getElementById(`nat-${id}`).value.trim();
+        if (raw === '' || isNaN(Number(raw))) { showToast('Please enter a valid number.'); return; }
+        const num = Number(raw);
+        userAnswer = raw;
+        correct = (num >= q.answerRange[0] && num <= q.answerRange[1]);
+      }
+
+      state.attempts[id] = { correct, userAnswer };
+      if (correct) {
+        state.solvedMap[id] = {
+          solvedAt: new Date().toISOString(),
+          type: q.type,
+          marks: q.marks
+        };
+      }
+      saveState();
+      renderPYQs();
+      showToast(correct ? 'Correct! Marked as Solved with timestamp.' : 'Incorrect — check the solution below.');
+    }
+
+    function markAsSolved(id) {
+      const q = PYQ_DATA.find(x => x.id === id);
+      if (!q) return;
+      state.solvedMap[id] = {
+        solvedAt: new Date().toISOString(),
+        type: q.type,
+        marks: q.marks
+      };
+      saveState();
+      renderPYQs();
+      showToast('Marked as Solved with current date & time.');
+    }
+
+    function markUnsolved(id) {
+      delete state.solvedMap[id];
+      saveState();
+      renderPYQs();
+      showToast('Moved back to Unsolved.');
+    }
+
+    function resetAnswer(id) {
+      delete state.attempts[id];
+      saveState();
+      renderPYQs();
+      showToast('Answer cleared for re-attempt.');
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks[id]) {
+        delete state.bookmarks[id];
+        showToast('Bookmark removed.');
+      } else {
+        state.bookmarks[id] = true;
+        showToast('Question bookmarked for revision!');
+      }
+      saveState();
+      renderPYQs();
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(`sol-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 7. RENDER 50-DAY ROADMAP
+    // =========================================================================
+    function setStudyMode(mode) {
+      state.studyMode = mode;
+      saveState();
+      renderRoadmap();
+    }
+
+    function toggleRoadmapTask(taskId) {
+      if (state.roadmap[taskId]) delete state.roadmap[taskId];
+      else state.roadmap[taskId] = true;
+      saveState();
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const isFull = state.studyMode === 'full';
+      const btnFull = document.getElementById('mode-full');
+      const btnBusy = document.getElementById('mode-busy');
+      btnFull.className = isFull
+        ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition'
+        : 'rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:text-white';
+      btnBusy.className = !isFull
+        ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition'
+        : 'rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:text-white';
+
+      document.getElementById('workflow-banner').innerHTML = isFull
+        ? `<strong class="text-white">Full-Day Workflow (6–8 hrs):</strong> 2.5h YouTube 1.5x one-shot/playlist → 3h Solving 25–30 PYQs (MCQ/MSQ/NAT) → 1h Mistake Log &amp; Formula Sheet → 30m Daily General Aptitude.`
+        : `<strong class="text-white">Busy-Day Workflow (1–2 hrs):</strong> Zero new long lectures! Spend 45m solving 8–10 high-yield PYQs from this hub + 30m revising bookmarked questions &amp; short notes so your streak never breaks.`;
+
+      let totalTasks = 0;
+      let doneTasks = 0;
+      let unlockedMarks = 0;
+
+      ROADMAP_PHASES.forEach(p => {
+        p.tasks.forEach(t => {
+          totalTasks++;
+          if (state.roadmap[t.id]) {
+            doneTasks++;
+            unlockedMarks += t.marks;
+          }
+        });
+      });
+
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('roadmap-pct').textContent = `${pct}%`;
+      document.getElementById('roadmap-marks').textContent = unlockedMarks;
+      document.getElementById('roadmap-bar').style.width = `${pct}%`;
+
+      document.getElementById('roadmap-phases').innerHTML = ROADMAP_PHASES.map(p => {
+        const pDone = p.tasks.filter(t => state.roadmap[t.id]).length;
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-card p-5 shadow-lg">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white">${p.title}</h3>
+                <p class="text-xs text-slate-400">${p.desc}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-400">+${p.estMarks} Est. Marks</span>
+                <span class="rounded-lg bg-slate-800 px-2.5 py-1 font-mono text-xs font-semibold text-slate-300">${pDone}/${p.tasks.length}</span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${p.tasks.map(t => {
+                const checked = !!state.roadmap[t.id];
+                return `
+                  <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border ${checked ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-800 bg-slate-900/60'} p-3 text-xs transition hover:border-indigo-500/50">
+                    <div class="flex items-center gap-3">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoadmapTask('${t.id}')" class="h-4 w-4 rounded accent-emerald-500" />
+                      <span class="${checked ? 'text-emerald-200 line-through' : 'text-slate-200'}">${t.text}</span>
+                    </div>
+                    <span class="shrink-0 rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">+${t.marks}M</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. RENDER SKIP GUIDE
+    // =========================================================================
+    function renderSkipGuide() {
+      document.getElementById('skip-out-of-syllabus').innerHTML = OUT_OF_SYLLABUS.map(item => `
+        <div class="rounded-xl border border-rose-500/20 bg-slate-900/70 p-4">
+          <h4 class="text-sm font-bold text-rose-300">${item.title}</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${item.items}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('skip-low-roi').innerHTML = LOW_ROI_TRAPS.map(item => `
+        <div class="rounded-xl border border-amber-500/20 bg-slate-900/70 p-4">
+          <h4 class="text-sm font-bold text-amber-300">${item.topic}</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${item.reason}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. SYNC, BACKUP & RESET MODALS
+    // =========================================================================
+    function openSyncModal() {
+      document.getElementById('gist-token-input').value = state.gistToken || '';
+      document.getElementById('gist-id-input').value = state.gistId || '';
+      document.getElementById('gist-status-msg').textContent = '';
+      const m = document.getElementById('sync-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSyncModal() {
+      const m = document.getElementById('sync-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function exportProgress() {
+      const payload = {
+        version: 'v2',
+        exportedAt: new Date().toISOString(),
+        solvedMap: state.solvedMap,
+        attempts: state.attempts,
+        bookmarks: state.bookmarks,
+        roadmap: state.roadmap,
+        studyMode: state.studyMode
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `gate2027-progress-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON.');
+    }
+
+    function importProgress(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const mode = document.querySelector('input[name="import-mode"]:checked').value;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (mode === 'overwrite') {
+            state.solvedMap = data.solvedMap || {};
+            state.attempts = data.attempts || {};
+            state.bookmarks = data.bookmarks || {};
+            state.roadmap = data.roadmap || {};
+          } else {
+            state.solvedMap = { ...state.solvedMap, ...(data.solvedMap || {}) };
+            state.attempts = { ...state.attempts, ...(data.attempts || {}) };
+            state.bookmarks = { ...state.bookmarks, ...(data.bookmarks || {}) };
+            state.roadmap = { ...state.roadmap, ...(data.roadmap || {}) };
+          }
+          saveState();
+          renderPYQs();
+          renderRoadmap();
+          closeSyncModal();
+          showToast(`Progress ${mode === 'merge' ? 'merged' : 'restored'} successfully!`);
+        } catch (err) {
+          showToast('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    async function pushToGist() {
+      const token = document.getElementById('gist-token-input').value.trim();
+      const gistId = document.getElementById('gist-id-input').value.trim();
+      const statusEl = document.getElementById('gist-status-msg');
+      if (!token) { statusEl.textContent = 'Please enter a GitHub Personal Access Token (gist scope).'; return; }
+
+      state.gistToken = token;
+      state.gistId = gistId;
+      saveState();
+
+      statusEl.textContent = 'Pushing progress to GitHub Gist...';
+      const content = JSON.stringify({
+        version: 'v2',
+        syncedAt: new Date().toISOString(),
+        solvedMap: state.solvedMap,
+        attempts: state.attempts,
+        bookmarks: state.bookmarks,
+        roadmap: state.roadmap,
+        studyMode: state.studyMode
+      }, null, 2);
+
+      try {
+        const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+        const method = gistId ? 'PATCH' : 'POST';
+        const res = await fetch(url, {
+          method,
+          headers: {
+            'Authorization': `token ${token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            description: 'GATE 2027 CS PYQ Hub Personal Progress Backup',
+            public: false,
+            files: { 'gate2027_progress.json': { content } }
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        state.gistId = json.id;
+        document.getElementById('gist-id-input').value = json.id;
+        saveState();
+        statusEl.textContent = `✓ Pushed to private Gist (${json.id}) at ${formatDateTime(new Date().toISOString())}`;
+        showToast('Cloud sync push complete!');
+      } catch (err) {
+        statusEl.textContent = `Push failed: ${err.message}. Check your token & Gist ID.`;
+      }
+    }
+
+    async function pullFromGist() {
+      const token = document.getElementById('gist-token-input').value.trim();
+      const gistId = document.getElementById('gist-id-input').value.trim();
+      const statusEl = document.getElementById('gist-status-msg');
+      if (!token || !gistId) { statusEl.textContent = 'Please enter both your GitHub Token and Gist ID to pull.'; return; }
+
+      state.gistToken = token;
+      state.gistId = gistId;
+      statusEl.textContent = 'Pulling progress from GitHub Gist...';
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          headers: {
+            'Authorization': `token ${token}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const fileObj = json.files && json.files['gate2027_progress.json'];
+        if (!fileObj) throw new Error('gate2027_progress.json not found in Gist');
+        const data = JSON.parse(fileObj.content);
+
+        state.solvedMap = { ...state.solvedMap, ...(data.solvedMap || {}) };
+        state.attempts = { ...state.attempts, ...(data.attempts || {}) };
+        state.bookmarks = { ...state.bookmarks, ...(data.bookmarks || {}) };
+        state.roadmap = { ...state.roadmap, ...(data.roadmap || {}) };
+        saveState();
+        renderPYQs();
+        renderRoadmap();
+        statusEl.textContent = `✓ Pulled & merged from Gist at ${formatDateTime(new Date().toISOString())}`;
+        showToast('Cloud sync pull complete!');
+      } catch (err) {
+        statusEl.textContent = `Pull failed: ${err.message}.`;
+      }
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LEGACY_KEY);
+      state = {
+        solvedMap: {}, attempts: {}, bookmarks: {}, roadmap: {},
+        studyMode: 'full', statusTab: 'All', sortBy: 'default',
+        priorityFilter: 'All', typeFilter: 'All', lastSavedAt: null,
+        gistToken: '', gistId: ''
+      };
+      closeResetModal();
+      updateHeaderAndDashboardStats();
+      renderRecentActivity();
+      renderPYQs();
+      renderRoadmap();
+      showToast('All progress has been reset.');
+    }
+
+    // =========================================================================
+    // 10. INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateDropdowns();
+      renderWeightageChart();
+      renderBlueprint();
+      setStatusTab(state.statusTab || 'All', false);
+      renderPYQs();
+      renderRoadmap();
+      renderSkipGuide();
+      updateHeaderAndDashboardStats();
+      renderRecentActivity();
+    });
+  </script>
+</body>
+</html>
